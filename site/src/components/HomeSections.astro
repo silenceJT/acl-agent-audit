@@ -1,15 +1,15 @@
 ---
 import data from '../data/scenarios.json';
 import { url } from './url';
-const { section } = Astro.props as { section: 'categories' | 'audiences' };
+const { section } = Astro.props as { section: 'categories' | 'audiences' | 'review' };
 
 const audiences = [
   {
     who: 'Legal reviewers',
     what: 'Check the law behind one scenario.',
     time: 'About 10 minutes',
-    href: 'get-involved/reviewers/',
-    action: 'How to review',
+    href: 'review-pack/',
+    action: 'Open the review pack',
   },
   {
     who: 'Businesses',
@@ -53,6 +53,26 @@ const audiences = [
   )
 }
 {
+  section === 'review' && (
+    <aside class="review-callout" aria-label="Call for legal reviewers">
+      <div>
+        <p class="rc-kicker">Consumer lawyers and law clinics</p>
+        <p class="rc-title">11 scenarios need a lawyer’s view before anything is published.</p>
+        <p class="rc-text">
+          One plain-English page per scenario, about 10 minutes each. Tick approve, change or
+          reject, and reply by email. No GitHub account needed.
+        </p>
+      </div>
+      <div class="rc-actions">
+        <a class="rc-primary" href={url('review-pack/')}>Open the review pack</a>
+        <a class="rc-secondary" href={url('review-pack/acl-agent-audit-review-pack.pdf')}>
+          Download PDF
+        </a>
+      </div>
+    </aside>
+  )
+}
+{
   section === 'audiences' && (
     <ul class="index-list">
       {audiences.map((a) => (
@@ -69,3 +89,73 @@ const audiences = [
     </ul>
   )
 }
+
+<style>
+  .review-callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin: 0 0 2.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--aa-accent-soft);
+    border: 1px solid var(--aa-accent);
+    border-left-width: 4px;
+    border-radius: 8px;
+  }
+  .review-callout > div:first-child {
+    flex: 1 1 22rem;
+    min-width: 0;
+  }
+  .review-callout p {
+    margin: 0;
+  }
+  .rc-kicker {
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--aa-accent);
+  }
+  .review-callout .rc-title {
+    margin-top: 0.3rem;
+    font-family: var(--aa-font-display);
+    font-size: var(--sl-text-2xl);
+    line-height: 1.2;
+    color: var(--aa-ink);
+  }
+  .review-callout .rc-text {
+    margin-top: 0.4rem;
+    color: var(--aa-ink-2);
+  }
+  .rc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0 !important;
+  }
+  .rc-actions a {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .rc-primary {
+    color: var(--aa-paper);
+    background: var(--aa-accent);
+  }
+  .rc-primary:hover {
+    color: var(--aa-paper);
+    background: var(--sl-color-accent-high);
+  }
+  .rc-secondary {
+    color: var(--aa-accent);
+    border: 1px solid var(--aa-accent);
+  }
+  .rc-secondary:hover {
+    color: var(--aa-ink);
+  }
+</style>
