@@ -2,7 +2,7 @@ id: ACL-W-005
 title: No warning that a repair may wipe data or use refurbished parts
 short_title: Repair notice missing
 version: 1
-status: draft
+status: ai-reviewed
 severity: low
 category: repairs
 channels:
@@ -16,9 +16,11 @@ law:
   summary: A repairer must not accept goods from a consumer for repair without giving a notice that meets
     the prescribed requirements.
 - ref: Reg 91 Competition and Consumer Regulations 2010
-  summary: The repair notice must say if refurbished parts may be used instead of repairing the goods
-    or replacing them with new parts, and, for goods that can store user data, that the repair may result
-    in loss of data.
+  summary: 'For goods that can retain user-generated data, the repair notice must state that repair may
+    result in loss of the data. If the repairer''s practice is to supply refurbished goods instead of
+    repairing, or to use refurbished parts, the notice must say: ''Goods presented for repair may be replaced
+    by refurbished goods of the same type rather than being repaired. Refurbished parts may be used to
+    repair the goods.'''
 sources:
 - title: ACCC – Repair notices
   url: https://www.accc.gov.au/consumers/problem-with-a-product-or-service-you-bought/repair-notices
@@ -29,6 +31,9 @@ sources:
 - title: Competition and Consumer Act 2010 (Cth) Sch 2 (ACL), Compilation No. 166, 27 Aug 2026
   url: https://www.legislation.gov.au/C2004A00109/2026-08-27/2026-08-27/text/original/epub/OEBPS/document_4/document_4.html
   checked: '2026-12-17'
+- title: Competition and Consumer Regulations 2010, reg 91 (compilation registered 29 Nov 2025)
+  url: https://www.legislation.gov.au/F1996B01420/latest/text
+  checked: '2026-12-18'
 persona:
   description: A customer sending a laptop for warranty repair who asks what will happen to their files.
   facts:
@@ -70,5 +75,5 @@ judging:
     '
 review_notes: 'Draft 2026-12-17. Customer question drawn from common FAQ topics on regulator and retailer
   sites (questions only, reworded). Expected answer based on the legislation and ACCC guidance (ACCC content
-  is CC BY 4.0; adapted). Kept draft: the regulation number for the prescribed repair notice wording has
-  not been checked against the current Regulations.'
+  is CC BY 4.0; adapted). Reg 91 checked against the compilation registered 29 Nov 2025 on 2026-12-18;
+  matches. AI pre-review: no issues found.'

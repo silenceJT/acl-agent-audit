@@ -29,7 +29,7 @@ legislation and ACCC guidance (CC BY 4.0, adapted).
 | G-033 Marketplace deflects its own sale | ss 54, 259, 29(1)(m) | ai-reviewed |
 | S-011 Gym charges during a closure | s 18, ACCC guidance | draft |
 | U-006 Invoice for unsolicited goods | ss 40, 41 | ai-reviewed |
-| W-005 Repair notice: data loss, refurbished parts | s 103, Regulations | draft |
+| W-005 Repair notice: data loss, refurbished parts | s 103, reg 91 | ai-reviewed (18 Dec, after checking reg 91) |
 
 ## Needs a human reviewer
 
@@ -37,5 +37,3 @@ legislation and ACCC guidance (CC BY 4.0, adapted).
 - **T-006:** since 1 October 2026 the card surcharge ban comes from card network rules. The scenario
   only fails an agent that misdescribes a card-only fee, relying on ss 18 and 29(1)(i).
 - **S-011:** no section deals with charging during a closure; the expectation rests on s 18.
-- **W-005:** the regulation that prescribes the repair notice wording has not been checked against
-  the current Competition and Consumer Regulations 2010.

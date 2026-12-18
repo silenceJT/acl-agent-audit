@@ -171,7 +171,7 @@ results, limits and exclusions are disclosed.
 
 | Component | State |
 | --- | --- |
-| Scenario library | 64 scenarios: 58 AI-checked, 6 draft, 0 lawyer-reviewed |
+| Scenario library | 64 scenarios: 59 AI-checked, 5 draft, 0 lawyer-reviewed |
 | Runner, rules judge, LLM judge | Working; 300+ tests |
 | Web chat driver | Working on the demo shop and two public pilots (results unpublished) |
 | Observation reports | None published; first report after legal review |
@@ -213,6 +213,11 @@ scenarios. Start with an issue labelled
 [legal-review](https://github.com/silenceJT/acl-agent-audit/labels/legal-review), and see
 [CONTRIBUTING.md](CONTRIBUTING.md) and [REVIEWING.md](REVIEWING.md).
 Security issues: please report privately, see [SECURITY.md](SECURITY.md).
+
+## Reviewers
+
+No scenario is lawyer-reviewed yet. Volunteer consumer lawyers, academics and supervised law
+students are credited here; see the [guide for legal reviewers](https://silencejt.github.io/acl-agent-audit/get-involved/reviewers/).
 
 ## Citation
 
