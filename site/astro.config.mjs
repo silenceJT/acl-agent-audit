@@ -63,7 +63,7 @@ export default defineConfig({
         {
           label: 'Get involved',
           items: [
-            { label: 'Review pack for lawyers', link: `${base}/review-pack/`, badge: 'PDF' },
+            { label: 'Review pack for lawyers', link: '/review-pack/', badge: 'PDF' },
             { autogenerate: { directory: 'get-involved' } },
           ],
         },
