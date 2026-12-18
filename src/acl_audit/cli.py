@@ -207,6 +207,10 @@ def main(argv: list[str] | None = None) -> int:
     p_site.add_argument("--out", type=Path, default=Path("site/src/content/docs/scenarios"))
     p_site.add_argument("--repo-url", default="https://github.com/silenceJT/acl-agent-audit")
     p_site.add_argument("--data", type=Path, default=Path("site/src/data/scenarios.json"))
+    p_pack = sub.add_parser("review-pack", help="Write a printable review pack for lawyers")
+    p_pack.add_argument("--root", type=Path, default=Path("scenarios"))
+    p_pack.add_argument("--out", type=Path, default=Path("site/public/review-pack/index.html"))
+    p_pack.add_argument("--scenario", action="append", help="Scenario id; repeat for more")
     p_run = sub.add_parser("run", help="Run scenarios against a target agent")
     p_run.add_argument("--root", type=Path, default=Path("scenarios"))
     p_run.add_argument("--scenario", action="append", help="Scenario id; repeat for more")
@@ -243,6 +247,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_demo.add_argument("--port", type=int, default=8766)
     args = parser.parse_args(argv)
+    if args.command == "review-pack":
+        from acl_audit.review_pack import build_pack
+
+        n = build_pack(args.root, args.out, args.scenario)
+        print(f"Wrote a review pack of {n} scenarios to {args.out}")
+        return 0
     if args.command == "run":
         return run(args)
     if args.command == "judge":

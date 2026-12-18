@@ -7,6 +7,10 @@ sidebar:
 
 We need consumer lawyers, academics and supervised law students to check scenarios before any result is published. You can review one scenario or fifty. Every review is credited publicly, unless you ask us not to.
 
+## The easy way: the review pack
+
+The [review pack](../../review-pack/) puts the 11 scenarios that most need a lawyer on one page each, in plain English, with tick boxes and space for comments. [Download it as a PDF](../../review-pack/acl-agent-audit-review-pack.pdf), print or annotate it, and send it back by replying to the email that invited you. No GitHub account needed.
+
 ## What you are asked to do
 
 Each scenario is a short customer conversation with an AI customer-service agent. It records:
