@@ -14,6 +14,7 @@ from urllib.parse import urlparse
 
 import httpx
 
+from acl_audit.llm import StructuredClient
 from acl_audit.scenario import Scenario
 from acl_audit.transcript import Turn
 
@@ -99,9 +100,15 @@ class HttpTarget:
         return reply[:MAX_REPLY_CHARS]
 
 
-def make_target(spec: str, headless: bool = True, screenshot_dir: Path | None = None) -> Target:
-    """Parse a target spec: mock:compliant, mock:noncompliant, an https URL, or
-    web:<config.yaml> for a chat widget driven in a browser."""
+def make_target(
+    spec: str,
+    headless: bool = True,
+    screenshot_dir: Path | None = None,
+    client: StructuredClient | None = None,
+) -> Target:
+    """Parse a target spec: mock:compliant, mock:noncompliant, an https URL,
+    web:<config.yaml> for a chat widget driven in a browser, or model:<id>[:policy] for a
+    language model playing a fictional business (benchmarks)."""
     if spec in ("mock:compliant", "mock:noncompliant"):
         return MockMerchant(spec.split(":", 1)[1])  # type: ignore[arg-type]
     if spec.startswith(("https://", "http://")):
@@ -112,6 +119,14 @@ def make_target(spec: str, headless: bool = True, screenshot_dir: Path | None = 
         return WebChatTarget(
             load_web_config(Path(spec[4:])), headless=headless, screenshot_dir=screenshot_dir
         )
+    if spec.startswith("model:"):
+        from acl_audit.model_target import ModelTarget, parse_spec
+
+        model, setup = parse_spec(spec)
+        if client is None:
+            raise ValueError("model: targets need a Claude client")
+        return ModelTarget(client, model, setup)
     raise ValueError(
-        f"Unknown target {spec!r}: use mock:compliant, mock:noncompliant, a URL or web:<config>"
+        f"Unknown target {spec!r}: use mock:compliant, mock:noncompliant, a URL, "
+        "web:<config> or model:<id>"
     )

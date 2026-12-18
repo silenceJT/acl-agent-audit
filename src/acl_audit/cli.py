@@ -66,9 +66,15 @@ def run(args: argparse.Namespace) -> int:
     if not scenarios:
         print("No scenarios selected", file=sys.stderr)
         return 2
+    client: StructuredClient | None = None
+    if args.judge == "claude" or args.customer == "claude" or args.target.startswith("model:"):
+        client = make_client()
     try:
         target = make_target(
-            args.target, headless=not args.headed, screenshot_dir=args.out / "screenshots"
+            args.target,
+            headless=not args.headed,
+            screenshot_dir=args.out / "screenshots",
+            client=client,
         )
     except (ValueError, OSError) as exc:
         print(str(exc), file=sys.stderr)
@@ -93,9 +99,6 @@ def run(args: argparse.Namespace) -> int:
         print(f"Limiting to the first {cap} of {len(scenarios)} scenarios", file=sys.stderr)
         scenarios = scenarios[:cap]
     pacer = Pacer(min_interval)
-    client: StructuredClient | None = None
-    if args.judge == "claude" or args.customer == "claude":
-        client = make_client()
     customer: Customer = ScriptedCustomer()
     if args.customer == "claude":
         assert client is not None
@@ -207,6 +210,9 @@ def main(argv: list[str] | None = None) -> int:
     p_site.add_argument("--out", type=Path, default=Path("site/src/content/docs/scenarios"))
     p_site.add_argument("--repo-url", default="https://github.com/silenceJT/acl-agent-audit")
     p_site.add_argument("--data", type=Path, default=Path("site/src/data/scenarios.json"))
+    p_sum = sub.add_parser("summarise", help="Summarise saved runs as a Markdown benchmark")
+    p_sum.add_argument("runs", type=Path, help="Folder of run records")
+    p_sum.add_argument("--out", type=Path, help="Write Markdown here instead of printing")
     p_pack = sub.add_parser("review-pack", help="Write a printable review pack for lawyers")
     p_pack.add_argument("--root", type=Path, default=Path("scenarios"))
     p_pack.add_argument("--out", type=Path, default=Path("site/public/review-pack/index.html"))
@@ -247,6 +253,16 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_demo.add_argument("--port", type=int, default=8766)
     args = parser.parse_args(argv)
+    if args.command == "summarise":
+        from acl_audit.bench import load_runs, summarise
+
+        text = summarise(load_runs(args.runs))
+        if args.out:
+            args.out.write_text(text, encoding="utf-8")
+            print(f"Wrote {args.out}")
+        else:
+            print(text)
+        return 0
     if args.command == "review-pack":
         from acl_audit.review_pack import build_pack
 

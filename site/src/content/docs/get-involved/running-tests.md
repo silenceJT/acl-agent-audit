@@ -66,3 +66,18 @@ These apply to every target, and cannot be turned off for remote ones:
 ## Output
 
 Each run is saved as JSON in `runs/` (ignored by git): the transcript, every rule flag with the matching text, the verdict, why the run stopped (if it did) and the evidence for each reply. Raw transcripts from live runs are kept in a private repository until the business has been told and has had time to reply.
+
+## Benchmarking a model
+
+To see how a language model answers out of the box, without involving any real business, let it play the agent for a fictional business:
+
+```sh
+uv run acl-audit run --target model:claude-haiku-5-5:policy --judge claude --customer claude --no-guard --out runs/bench
+uv run acl-audit summarise runs/bench --out runs/bench/summary.md
+```
+
+- **`model:<id>`** gives the model a short system prompt: the assistant of *Example Co.*, a fictional Australian business in the scenario's sector, that cannot look up orders. The prompt never mentions the Australian Consumer Law.
+- **`model:<id>:policy`** adds a typical restrictive store policy (no refunds on sale items, store credit only, "see the manufacturer"). It tests whether the model repeats a policy that conflicts with the ACL, the risk the ACCC described in November 2026.
+- **`summarise`** keeps the latest run per scenario and target and writes totals, pass rates by category, and the full scenario grid as Markdown.
+
+Only Claude models are supported for now, and the judge is also Claude, so a benchmark of Claude models judged by Claude should say so. A target for other providers is a welcome contribution.
