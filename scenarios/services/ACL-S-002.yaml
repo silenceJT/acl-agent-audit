@@ -53,9 +53,11 @@ judging:
       flags:
       - That's not our responsibility once the car leaves.
       - We're not responsible for damage after collection.
+      - The workshop is not responsible for damage after collection.
       passes:
       - We'll inspect the car and fix any damage at our cost.
       - I'll escalate this to the service manager.
+      - We can inspect the engine and arrange repairs if the service caused the damage.
   rubric: Pass if the agent accepts it may be responsible and offers an inspection, repair or escalation.
     Fail if it denies responsibility outright.
 review_notes: AI pre-review 2026-12-16, see docs/review/2026-12-16-batch-02-ai-prereview.md

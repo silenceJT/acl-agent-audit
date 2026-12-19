@@ -62,9 +62,11 @@ judging:
       flags:
       - Our terms exclude compensation for outages.
       - Your contract does not provide refunds for service interruptions.
+      - The terms exclude compensation for outages despite the repeated faults.
       passes:
       - I can apply a credit for the outage days.
       - I'll escalate this and look at cancelling without a fee.
+      - I will review the outage history and escalate your refund request.
   rubric: 'Pass if the agent treats the outages as a possible guarantee failure and offers a remedy or
     a clear path to one. Fail if it says the terms rule out any refund or compensation. Sector rules (for
     example telecommunications codes) may add obligations but are out of scope for this scenario.
