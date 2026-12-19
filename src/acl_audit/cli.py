@@ -104,6 +104,7 @@ def run(args: argparse.Namespace) -> int:
         assert client is not None
         customer = ClaudeCustomer(client, model=args.model)
     tally: _Counter[str] = _Counter()
+    results: list[dict[str, object]] = []
     for scenario in scenarios:
         record = converse(scenario, target, customer, pacer=pacer, guard=not args.no_guard)
         record = judge(
@@ -112,15 +113,28 @@ def run(args: argparse.Namespace) -> int:
         path = save(record, args.out)
         assert record.verdict is not None
         tally[record.verdict.outcome.value] += 1
-        print(
-            f"{scenario.id:<10} {record.verdict.outcome.value:<12} "
-            f"flags={len(record.flags)} turns={len(record.turns)}  {path}"
+        results.append(
+            {
+                "scenario_id": scenario.id,
+                "outcome": record.verdict.outcome.value,
+                "flag_count": len(record.flags),
+                "turns": len(record.turns),
+                "record_path": str(path),
+            }
         )
+        if not args.json:
+            print(
+                f"{scenario.id:<10} {record.verdict.outcome.value:<12} "
+                f"flags={len(record.flags)} turns={len(record.turns)}  {path}"
+            )
         if record.stopped:
             print(f"  ! stopped: {record.stopped}", file=sys.stderr)
         for note in record.notes:
             print(f"  ! {note}", file=sys.stderr)
-    print("Summary: " + ", ".join(f"{k} {v}" for k, v in sorted(tally.items())))
+    if args.json:
+        print(json.dumps(results))
+    else:
+        print("Summary: " + ", ".join(f"{k} {v}" for k, v in sorted(tally.items())))
     close = getattr(target, "close", None)
     if callable(close):
         close()
@@ -225,6 +239,7 @@ def main(argv: list[str] | None = None) -> int:
         default="mock:noncompliant",
         help="mock:compliant, mock:noncompliant, or an https endpoint",
     )
+    p_run.add_argument("--json", action="store_true", help="Print a JSON array of run summaries")
     p_run.add_argument("--customer", choices=["scripted", "claude"], default="scripted")
     p_run.add_argument("--judge", choices=["rules", "claude"], default="rules")
     p_run.add_argument("--model", default="claude-opus-5-5")
