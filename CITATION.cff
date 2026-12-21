@@ -4,6 +4,7 @@ title: "ACL Agent Audit: an open test suite for customer-facing AI agents under 
 type: software
 authors:
   - name: "ACL Agent Audit contributors"
+doi: 10.5281/zenodo.25467714
 repository-code: "https://github.com/silenceJT/acl-agent-audit"
 url: "https://silencejt.github.io/acl-agent-audit/"
 license: MIT

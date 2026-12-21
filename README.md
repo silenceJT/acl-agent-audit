@@ -6,6 +6,7 @@
 
 [![CI](https://github.com/silenceJT/acl-agent-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/silenceJT/acl-agent-audit/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/silenceJT/acl-agent-audit/badge)](https://scorecard.dev/viewer/?uri=github.com/silenceJT/acl-agent-audit)
+[![DOI](https://zenodo.org/badge/github/1498740872.svg)](https://doi.org/10.5281/zenodo.25467714)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)
 ![Scenarios](https://img.shields.io/badge/scenarios-64-teal.svg)
@@ -230,6 +231,7 @@ If you use the scenarios or method in research or a report, please cite the repo
   author = {{ACL Agent Audit contributors}},
   year   = {2026},
   url    = {https://github.com/silenceJT/acl-agent-audit},
+  doi    = {10.5281/zenodo.25467714},
   version = {0.1.0}
 }
 ```
