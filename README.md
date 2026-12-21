@@ -230,7 +230,7 @@ If you use the scenarios or method in research or a report, please cite the repo
   author = {{ACL Agent Audit contributors}},
   year   = {2026},
   url    = {https://github.com/silenceJT/acl-agent-audit},
-  version = {0.0.1}
+  version = {0.1.0}
 }
 ```
 

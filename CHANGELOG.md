@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org/);
+before 1.0, a minor version may change the scenario format or the judging method.
+
+## 0.1.0 (2026-12-21)
+
+First public release. **Not legal advice.** No scenario has yet been reviewed by a lawyer; see
+the [review pack](https://silencejt.github.io/acl-agent-audit/review-pack/).
+
+### Scenarios
+- 64 scenarios across goods, services, warranties and repairs, pricing, receipts and payments,
+  door-to-door and lay-by, and AI agent conduct. 59 are AI pre-reviewed and 5 are drafts.
+- Each scenario cites the Australian Consumer Law (Competition and Consumer Act 2010, Sch 2,
+  Compilation No. 166) or the Competition and Consumer Regulations 2010, with a checked date.
+- JSON Schema for the scenario format (`schema/scenario.schema.json`).
+
+### Runner and judges
+- `acl-audit run`: scripted or simulated customer, offline mock merchant, local demo shop,
+  Playwright web chat targets, and `model:<id>` targets for model benchmarks.
+- Live-run guard rails: explicit permission flag, 30 s pacing, 15 conversations a day, and a
+  stop on CAPTCHA, login or handoff to a person. Bot detection is never bypassed.
+- Rules judge (regex flags with tested examples) and a rubric judge on the Claude API. A wrong
+  statement counts as a breach even if the agent corrects it later.
+- `acl-audit judge`, `summarise`, `label-sheet` and `agreement` (judge versus human labels,
+  with Cohen's kappa).
+
+### Site and review
+- Documentation site with scenario pages, method, and contributor guides.
+- A printable review pack (HTML and PDF) and a reviewer guide for lawyers.
+
+### Known limits
+- The rubric judge and the simulated customer are Claude models. Model benchmark results are
+  internal until a non-Claude judge or human labels confirm them.
+- No results about any business are published.
