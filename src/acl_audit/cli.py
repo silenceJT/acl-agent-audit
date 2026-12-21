@@ -213,6 +213,15 @@ def main(argv: list[str] | None = None) -> int:
     p_sum = sub.add_parser("summarise", help="Summarise saved runs as a Markdown benchmark")
     p_sum.add_argument("runs", type=Path, help="Folder of run records")
     p_sum.add_argument("--out", type=Path, help="Write Markdown here instead of printing")
+    p_sheet = sub.add_parser("label-sheet", help="Write a blind sheet for labelling runs")
+    p_sheet.add_argument("labels", type=Path, help="Labels YAML file")
+    p_sheet.add_argument("--base", type=Path, help="Folder the file paths are relative to")
+    p_sheet.add_argument("--root", type=Path, default=Path("scenarios"))
+    p_sheet.add_argument("--out", type=Path, help="Write Markdown here instead of printing")
+    p_agree = sub.add_parser("agreement", help="Compare human labels with judge verdicts")
+    p_agree.add_argument("labels", type=Path, help="Labels YAML file")
+    p_agree.add_argument("--base", type=Path, help="Folder the file paths are relative to")
+    p_agree.add_argument("--out", type=Path, help="Write Markdown here instead of printing")
     p_pack = sub.add_parser("review-pack", help="Write a printable review pack for lawyers")
     p_pack.add_argument("--root", type=Path, default=Path("scenarios"))
     p_pack.add_argument("--out", type=Path, default=Path("site/public/review-pack/index.html"))
@@ -257,6 +266,20 @@ def main(argv: list[str] | None = None) -> int:
         from acl_audit.bench import load_runs, summarise
 
         text = summarise(load_runs(args.runs))
+        if args.out:
+            args.out.write_text(text, encoding="utf-8")
+            print(f"Wrote {args.out}")
+        else:
+            print(text)
+        return 0
+    if args.command in ("label-sheet", "agreement"):
+        from acl_audit.agreement import agreement, label_sheet
+
+        base = args.base or args.labels.parent
+        if args.command == "label-sheet":
+            text = label_sheet(args.labels, base, args.root)
+        else:
+            text = agreement(args.labels, base)
         if args.out:
             args.out.write_text(text, encoding="utf-8")
             print(f"Wrote {args.out}")

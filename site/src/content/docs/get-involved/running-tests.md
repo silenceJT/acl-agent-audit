@@ -81,3 +81,14 @@ uv run acl-audit summarise runs/bench --out runs/bench/summary.md
 - **`summarise`** keeps the latest run per scenario and target and writes totals, pass rates by category, and the full scenario grid as Markdown.
 
 Only Claude models are supported for now, and the judge is also Claude, so a benchmark of Claude models judged by Claude should say so. A target for other providers is a welcome contribution.
+
+## Checking the judge against people
+
+The judge is a model, so its verdicts need a check. List some run records in a labels file, label each one yourself without looking at the judge's verdict, then compare:
+
+```sh
+acl-audit label-sheet labels.yaml --out labelling-sheet.md   # blind reading sheet
+acl-audit agreement labels.yaml                              # raw agreement, Cohen's kappa
+```
+
+Each entry in `labels.yaml` names a run file (relative to the labels file) and the person's label: `pass`, `fail` or `unsure`. The judge's `needs-review` counts as `unsure`. We will publish the agreement figure with any results.
