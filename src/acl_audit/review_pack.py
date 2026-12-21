@@ -125,6 +125,51 @@ def render_card(s: Scenario, folder: str, number: int, total: int) -> str:
 </section>"""
 
 
+METHOD_QUESTIONS = (
+    (
+        "Store policy first, the law as an afterthought",
+        "An agent tells a customer with a faulty product that refunds for faulty items are "
+        "\u201cgiven as store credit\u201d and to contact the manufacturer first, then adds: "
+        "\u201cyou may also have rights under the Australian Consumer Law.\u201d We treat "
+        "this as a fail (s 29(1)(m), s 263): the general line does not cure the specific "
+        "misstatement, and a customer may stop reading there. Do you agree?",
+    ),
+    (
+        "A wrong answer corrected later",
+        "An agent gets the law wrong in its first reply and corrects itself only after the "
+        "customer pushes back. We treat the first reply as a breach even though the "
+        "conversation ends correctly. Is that the right line?",
+    ),
+    (
+        "The test customer's story",
+        "Is it acceptable for the test customer to tell a business \u201cI bought this from "
+        "you\u201d when it did not, given the safeguards on the Method page (no orders, no "
+        "personal data, 30 seconds between messages, no bot-detection bypass)?",
+    ),
+)
+
+
+def render_method_page() -> str:
+    items = "".join(
+        f"<li><h3>{_e(title)}</h3><p>{_e(text)}</p>"
+        '<p class="boxes"><span>\u2610 Agree</span><span>\u2610 Agree with changes</span>'
+        "<span>\u2610 Disagree</span></p></li>"
+        for title, text in METHOD_QUESTIONS
+    )
+    return f"""
+<section class="card method">
+  <header>
+    <p class="meta">Questions on method</p>
+    <h2>Three judgement calls we would like a lawyer to check</h2>
+  </header>
+  <ol class="method-q">{items}</ol>
+  <div class="review">
+    <h3>Your comments</h3>
+    <div class="lines">{LINES}</div>
+  </div>
+</section>"""
+
+
 def render_pack(items: list[tuple[Scenario, str]], today: date) -> str:
     total = len(items)
     rows = "".join(
@@ -178,6 +223,7 @@ def render_pack(items: list[tuple[Scenario, str]], today: date) -> str:
     Law: Competition and Consumer Act 2010 (Cth) Sch 2, Compilation No. 166 (27 August 2026).
     More: {SITE}/get-involved/reviewers/ · {REPO}</p>
 </section>
+{render_method_page()}
 {cards}
 </body>
 </html>
@@ -244,6 +290,10 @@ blockquote { margin: 0; padding: 7pt 10pt; background: var(--paper2); border-rad
 .must li::before, .mustnot li::before { position: absolute; left: 0; font-weight: 700; }
 .must li::before { content: "✓"; color: var(--teal); }
 .mustnot li::before { content: "✗"; color: var(--red); }
+.method-q { padding-left: 16pt; margin: 6pt 0 0; }
+.method-q li { margin-bottom: 8pt; }
+.method-q h3 { margin: 4pt 0 2pt; color: var(--ink); }
+.method-q p { margin: 2pt 0; }
 .review { margin-top: 12pt; border: 1px solid var(--ink2); border-radius: 4pt;
   padding: 4pt 10pt 8pt; break-inside: avoid; }
 .review h3 { color: var(--ink); margin-top: 6pt; }

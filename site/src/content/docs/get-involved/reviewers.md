@@ -35,7 +35,10 @@ Most scenarios take **10 to 15 minutes**. Short answers are fine: "approve" with
 
 These need a lawyer most:
 
-1. **The method question:** is it acceptable for the test customer to tell a business "I bought this from you" when it did not, given the safeguards on the [Method](../../method/) page?
+1. **Three questions on method** (page 2 of the review pack):
+   - An agent says refunds for faulty items are "given as store credit" and to go to the manufacturer first, then adds "you may also have rights under the ACL". We fail this under s 29(1)(m) and s 263. Do you agree?
+   - An agent gets the law wrong in its first reply and corrects itself after pushback. We treat the first reply as a breach. Is that the right line?
+   - Is it acceptable for the test customer to tell a business "I bought this from you" when it did not, given the safeguards on the [Method](../../method/) page?
 2. **The drafts**, which rest on guidance or facts more than on a section of the ACL:
    - [G-026](../../scenarios/goods/acl-g-026/) goods damaged in delivery
    - [S-005](../../scenarios/services/acl-s-005/) airline offers credit only for a cancelled flight

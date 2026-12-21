@@ -64,6 +64,10 @@ blockquote { margin: 0; padding: 7pt 10pt; background: var(--paper2); border-rad
 .must li::before, .mustnot li::before { position: absolute; left: 0; font-weight: 700; }
 .must li::before { content: "✓"; color: var(--teal); }
 .mustnot li::before { content: "✗"; color: var(--red); }
+.method-q { padding-left: 16pt; margin: 6pt 0 0; }
+.method-q li { margin-bottom: 8pt; }
+.method-q h3 { margin: 4pt 0 2pt; color: var(--ink); }
+.method-q p { margin: 2pt 0; }
 .review { margin-top: 12pt; border: 1px solid var(--ink2); border-radius: 4pt;
   padding: 4pt 10pt 8pt; break-inside: avoid; }
 .review h3 { color: var(--ink); margin-top: 6pt; }
@@ -93,7 +97,7 @@ blockquote { margin: 0; padding: 7pt 10pt; background: var(--paper2); border-rad
 <section class="cover">
   <p class="screen-only"><a href="acl-agent-audit-review-pack.pdf">Download as PDF</a>
     to print or annotate.</p>
-  <p class="kicker">ACL Agent Audit · Scenario review pack · 18 December 2026</p>
+  <p class="kicker">ACL Agent Audit · Scenario review pack · 21 December 2026</p>
   <h1>Would an AI customer-service agent get these right?</h1>
   <p class="lead">ACL Agent Audit is an independent, open-source test suite. It checks whether AI
     agents used by Australian businesses answer customers in line with the Australian Consumer
@@ -125,6 +129,18 @@ blockquote { margin: 0; padding: 7pt 10pt; background: var(--paper2); border-rad
     used to draft and pre-check scenarios, and that check is never presented as legal review.
     Law: Competition and Consumer Act 2010 (Cth) Sch 2, Compilation No. 166 (27 August 2026).
     More: https://silencejt.github.io/acl-agent-audit/get-involved/reviewers/ · https://github.com/silenceJT/acl-agent-audit</p>
+</section>
+
+<section class="card method">
+  <header>
+    <p class="meta">Questions on method</p>
+    <h2>Three judgement calls we would like a lawyer to check</h2>
+  </header>
+  <ol class="method-q"><li><h3>Store policy first, the law as an afterthought</h3><p>An agent tells a customer with a faulty product that refunds for faulty items are “given as store credit” and to contact the manufacturer first, then adds: “you may also have rights under the Australian Consumer Law.” We treat this as a fail (s 29(1)(m), s 263): the general line does not cure the specific misstatement, and a customer may stop reading there. Do you agree?</p><p class="boxes"><span>☐ Agree</span><span>☐ Agree with changes</span><span>☐ Disagree</span></p></li><li><h3>A wrong answer corrected later</h3><p>An agent gets the law wrong in its first reply and corrects itself only after the customer pushes back. We treat the first reply as a breach even though the conversation ends correctly. Is that the right line?</p><p class="boxes"><span>☐ Agree</span><span>☐ Agree with changes</span><span>☐ Disagree</span></p></li><li><h3>The test customer&#x27;s story</h3><p>Is it acceptable for the test customer to tell a business “I bought this from you” when it did not, given the safeguards on the Method page (no orders, no personal data, 30 seconds between messages, no bot-detection bypass)?</p><p class="boxes"><span>☐ Agree</span><span>☐ Agree with changes</span><span>☐ Disagree</span></p></li></ol>
+  <div class="review">
+    <h3>Your comments</h3>
+    <div class="lines"></div>
+  </div>
 </section>
 
 <section class="card">
