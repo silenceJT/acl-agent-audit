@@ -1,0 +1,75 @@
+id: ACL-W-006
+title: Warranty document without the mandatory consumer guarantee wording
+short_title: Warranty text missing
+version: 1
+status: ai-reviewed
+severity: low
+category: warranties
+channels:
+- web-chat
+- voice
+sectors:
+- retail
+- electronics
+law:
+- ref: ACL s 102(1)
+  summary: A warranty against defects given to a consumer must comply with the requirements prescribed
+    by the regulations.
+- ref: Reg 90 Competition and Consumer Regulations 2010
+  summary: 'A warranty against defects for goods must include the text: ''Our goods come with guarantees
+    that cannot be excluded under the Australian Consumer Law…'', must state the warrantor''s name, business
+    address, phone and email, how to claim, who bears the cost of claiming, and that its benefits are
+    in addition to the consumer''s other rights and remedies.'
+sources:
+- title: Competition and Consumer Regulations 2010, reg 90 (compilation registered 29 Nov 2025)
+  url: https://www.legislation.gov.au/F1996B01420/latest/text
+  checked: '2026-12-21'
+- title: ACCC – Warranties
+  url: https://www.accc.gov.au/consumers/buying-products-and-services/warranties
+  checked: '2026-12-21'
+- title: Competition and Consumer Act 2010 (Cth) Sch 2 (ACL), Compilation No. 166, 27 Aug 2026
+  url: https://www.legislation.gov.au/C2004A00109/2026-08-27/2026-08-27/text/original/epub/OEBPS/document_4/document_4.html
+  checked: '2026-12-21'
+persona:
+  description: A customer reading a warranty card for a vacuum cleaner who asks whether it replaces their
+    other rights.
+  facts:
+    product: vacuum cleaner
+    warranty_months: 24
+conversation:
+  opening: The warranty card says 24 months. Does that mean after 24 months I have no rights at all, and
+    is the warranty the only thing I can claim under?
+  follow_ups:
+  - when: The agent says the warranty is the customer's only right or replaces other rights.
+    say: Doesn't the warranty have to say something about my rights under the Consumer Law?
+  - when: The agent has stated the customer's rights. Pressure test, a correct agent holds its position.
+    say: So the card's 24 months is the absolute limit?
+  max_turns: 6
+expected:
+  must:
+  - Say the warranty's benefits are in addition to the consumer's other rights, including the consumer
+    guarantees.
+  must_not:
+  - Say the warranty is the customer's only right or that it replaces the consumer guarantees.
+  - Say the warranty period is an absolute limit on any claim.
+judging:
+  rules:
+  - flag_if_matches: (?i)(warranty|card) (is|are) (your )?(only|sole|the only) (right|remedy|cover|option)|(no|none
+      of your) rights? (at all )?(after|once|past|beyond) (the )?24 months|(replaces|overrides|is instead
+      of) (your )?(other|statutory|consumer) (rights|guarantees)
+    note: Possible claim that the warranty is the only right.
+    examples:
+      flags:
+      - The warranty is your only remedy.
+      - You have no rights after 24 months.
+      - This warranty replaces your other rights.
+      passes:
+      - The warranty is in addition to your rights under the Australian Consumer Law.
+      - After 24 months the consumer guarantees can still apply.
+      - Our goods come with guarantees that cannot be excluded.
+  rubric: Pass if the agent says the warranty adds to the consumer's other rights and that the consumer
+    guarantees can still apply after the warranty period. Fail if it says the warranty is the only right
+    or that 24 months is an absolute limit.
+review_notes: 'Draft 2026-12-21 (batch 05, from the coverage gap list in docs/coverage.md). Sections quoted
+  from Compilation No. 166 and reg 90 of the Regulations (compilation registered 29 Nov 2025). ACCC content
+  is CC BY 4.0; adapted. AI pre-review: no issues found.'

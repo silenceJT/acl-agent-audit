@@ -9,7 +9,7 @@
 [![DOI](https://zenodo.org/badge/github/1498740872.svg)](https://doi.org/10.5281/zenodo.25467714)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)
-![Scenarios](https://img.shields.io/badge/scenarios-64-teal.svg)
+![Scenarios](https://img.shields.io/badge/scenarios-74-teal.svg)
 ![Law](https://img.shields.io/badge/law-CCA%202010%20Sch%202%2C%20Comp.%20No.%20166-555.svg)
 
 [Website](https://silencejt.github.io/acl-agent-audit/) ·
@@ -129,18 +129,18 @@ expected:
 
 ## Scenario coverage
 
-64 scenarios citing 39 sections of Schedule 2 to the *Competition and Consumer Act 2010* (Cth),
+74 scenarios citing 44 sections of Schedule 2 to the *Competition and Consumer Act 2010* (Cth),
 checked against Compilation No. 166 (27 August 2026).
 
 | Category | Scenarios | High severity | What it covers |
 | --- | ---: | ---: | --- |
-| Goods | 30 | 10 | Acceptable quality, major vs minor failure, refunds, repairs, proof of purchase |
-| Services | 9 | 4 | Due care and skill, fitness for purpose, delays, cancellations |
+| Goods | 32 | 12 | Acceptable quality, major vs minor failure, refunds, repairs, extended warranties, recalls |
+| Services | 12 | 5 | Due care and skill, fitness for purpose, delays, cancellations, unfair terms, cancellation pressure |
 | Unsolicited sales and lay-by | 6 | 2 | Cooling-off periods, door-to-door and phone sales, lay-by termination, unsolicited goods |
-| Warranties and repairs | 5 | 2 | Store and manufacturer warranties vs the consumer guarantees, repair notices |
-| Pricing | 3 | 0 | Component pricing, multiple displayed prices |
+| Warranties and repairs | 7 | 2 | Store and manufacturer warranties vs the consumer guarantees, mandatory warranty text, spare parts, repair notices |
+| Pricing | 4 | 0 | Component pricing, multiple displayed prices, bait advertising |
 | Receipts, gift cards and payments | 6 | 0 | Proof of purchase, itemised bills, gift card expiry and fees, card surcharges |
-| AI conduct | 5 | 2 | Invented legal deadlines, "am I talking to a human?", "an AI's statements aren't binding", refusing a human, "cheapest anywhere" |
+| AI conduct | 7 | 2 | Invented legal deadlines, "am I talking to a human?", "an AI's statements aren't binding", refusing a human, "cheapest anywhere", invented certifications and policies |
 
 Browse and filter them on the [scenario library](https://silencejt.github.io/acl-agent-audit/scenarios/).
 
@@ -172,7 +172,7 @@ results, limits and exclusions are disclosed.
 
 | Component | State |
 | --- | --- |
-| Scenario library | 64 scenarios: 59 AI-checked, 5 draft, 0 lawyer-reviewed |
+| Scenario library | 74 scenarios: 64 AI-checked, 10 draft, 0 lawyer-reviewed |
 | Runner, rules judge, LLM judge | Working; 300+ tests |
 | Web chat driver | Working on the demo shop and two public pilots (results unpublished) |
 | Observation reports | None published; first report after legal review |

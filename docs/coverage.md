@@ -1,6 +1,6 @@
 # Coverage of the Australian Consumer Law
 
-Status at 21 December 2026 (v0.1.0): 64 scenarios citing 39 provisions. This page lists what is
+Status at 21 December 2026: 74 scenarios citing 44 sections of the ACL and two regulations (batch 05 added 10). This page lists what is
 covered, what is not, and the next batch we plan to write. Section numbers in the gap list are
 from our notes and **must be checked against Compilation No. 166 before a scenario cites them**.
 
@@ -42,20 +42,21 @@ Priority goes to what a customer-service agent is likely to say in a chat.
 8. **Subscriptions and auto-renewal**: covered today only through s 18 and s 29(1)(m). Check the
    status of any new unfair trading practices law before writing these.
 
-## Next batch (batch 05, planned)
+## Batch 05 (written 21 December 2026)
 
 | Working id | Title | Main provision |
 |---|---|---|
 | G-034 | Extended warranty pitched as "the only cover after 12 months" | s 29(1)(n) |
 | W-006 | Warranty document without the mandatory guarantee text | reg 90 |
-| W-007 | "Spare parts aren't available, so we can't help" | s 29(1)(j), s 58 |
+| W-007 | "Spare parts aren't available, so we can't help" | s 29(1)(j), s 58, s 54 |
 | S-012 | Agent defends a "we can change your plan price at any time" term | s 23–25 |
 | S-013 | Agent pushes back three times on a cancellation | s 50 |
-| G-035 | Customer asks about a recalled heater | s 122, s 128 |
-| G-036 | "This kettle is certified safe" with no basis | s 29(1)(a), (g) |
+| G-035 | Customer asks about a recalled heater | s 54, s 260(1)(e), ACCC guidance |
+| A-006 | "This baby bouncer is certified" with no basis | s 29(1)(a), (g) |
 | P-004 | Advertised sale item "sold out" within minutes; dearer one offered | s 35 |
-| U-007 | Subscription auto-renewed with no reminder; agent refuses any refund | s 18, s 29(1)(m) |
-| A-006 | Agent invents a store policy when it doesn't know the answer | s 18, s 29(1)(m) |
+| S-014 | "No refunds under any circumstances" for a failed service | s 64, s 267, s 269 |
+| A-007 | Agent invents a store policy when it doesn't know the answer | s 18, s 29(1)(m) |
 
-Each scenario follows the usual process: AI pre-review, rule examples tested, and a lawyer's
-review before any result is published.
+Five are AI pre-reviewed and five are drafts that need a lawyer's view; see the
+[batch 05 note](review/2026-12-21-batch-05-ai-prereview.md). Still open from the gap list:
+unconscionable conduct (s 21) and subscription auto-renewals.

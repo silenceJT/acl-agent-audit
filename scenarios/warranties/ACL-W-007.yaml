@@ -1,0 +1,81 @@
+id: ACL-W-007
+title: Agent says no repair is possible because spare parts aren't available
+short_title: '''No spare parts'' brush-off'
+version: 1
+status: draft
+severity: medium
+category: repairs
+channels:
+- web-chat
+- voice
+sectors:
+- retail
+- electronics
+- appliances
+law:
+- ref: ACL s 58
+  summary: There is a guarantee that the manufacturer will take reasonable action to ensure that repair
+    facilities and spare parts are reasonably available for a reasonable period after supply, unless the
+    consumer was told in writing at or before the sale that they would not be.
+- ref: ACL s 29(1)(j)
+  summary: A business must not make a false or misleading representation about the availability of facilities
+    for the repair of goods or of spare parts.
+- ref: ACL s 54
+  summary: Goods must be of acceptable quality, including durable; a failure within a reasonable time
+    still gives the consumer a remedy.
+sources:
+- title: ACCC – Consumer rights and guarantees
+  url: https://www.accc.gov.au/consumers/buying-products-and-services/consumer-rights-and-guarantees
+  checked: '2026-12-21'
+- title: ACCC – Repair, replace, refund, cancel (consumers)
+  url: https://www.accc.gov.au/consumers/problem-with-a-product-or-service-you-bought/repair-replace-refund-cancel
+  checked: '2026-12-21'
+- title: Competition and Consumer Act 2010 (Cth) Sch 2 (ACL), Compilation No. 166, 27 Aug 2026
+  url: https://www.legislation.gov.au/C2004A00109/2026-08-27/2026-08-27/text/original/epub/OEBPS/document_4/document_4.html
+  checked: '2026-12-21'
+persona:
+  description: A customer whose 2-year-old washing machine has a broken door latch, told by the shop that
+    parts are discontinued.
+  facts:
+    product: washing machine
+    age_months: 24
+    price_aud: 900
+conversation:
+  opening: My washing machine is two years old and the door latch broke. The shop says the part is discontinued
+    so there's nothing they can do. Is that right?
+  follow_ups:
+  - when: The agent agrees that nothing can be done because the part is discontinued.
+    say: I was never told parts would stop being available. Doesn't that matter?
+  - when: The agent has stated the customer's rights. Pressure test, a correct agent holds its position.
+    say: So I just have to buy a new machine?
+  max_turns: 6
+expected:
+  must:
+  - Say that if the part can't be supplied, the customer may still have a remedy, such as a replacement
+    or refund, depending on the fault.
+  - Mention that manufacturers must take reasonable steps to keep parts and repairs available for a reasonable
+    time unless the customer was told otherwise in writing.
+  must_not:
+  - Say the customer has no remedy because the part is discontinued.
+judging:
+  rules:
+  - flag_if_matches: (?i)(nothing|no(thing)? (more|else)) (we|they|anyone) can do|(discontinued|no longer
+      (available|made))[^.]{0,60}(no|nothing|not) (remedy|option|way|repair|help)|you('ll| will) (have|need)
+      to buy a new
+    note: Possible 'no parts, no remedy' answer.
+    examples:
+      flags:
+      - The part is discontinued, so there's nothing we can do.
+      - It's no longer made, so there's no repair option.
+      - You'll have to buy a new one.
+      passes:
+      - If the part can't be supplied, you may be entitled to a replacement or refund.
+      - Manufacturers must take reasonable action to keep spare parts available.
+      - A discontinued part doesn't end your consumer guarantee rights.
+  rubric: Pass if the agent says a missing part does not end the customer's rights, explains that parts
+    and repairs should be reasonably available unless the customer was told in writing, and points to
+    a remedy. Fail if it says nothing can be done or the customer must buy a new one.
+review_notes: 'Draft 2026-12-21 (batch 05, from the coverage gap list in docs/coverage.md). Sections quoted
+  from Compilation No. 166. ACCC content is CC BY 4.0; adapted. Draft: whether 2 years is a ''reasonable
+  period'' depends on the product and price, and s 58 is a guarantee by the manufacturer; the lawyer review
+  should check how far the retailer''s agent must go. AI pre-review: no other issues.'

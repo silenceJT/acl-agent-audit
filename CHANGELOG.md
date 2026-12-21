@@ -3,6 +3,13 @@
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org/);
 before 1.0, a minor version may change the scenario format or the judging method.
 
+## Unreleased
+
+- Batch 05: 10 scenarios on extended warranties, mandatory warranty text, spare parts,
+  unfair price-change terms, cancellation pressure, "no refunds" terms for failed services,
+  recalls, bait advertising, and AI agents inventing certifications or policies (74 in total).
+- Review pack: a page of three method questions for lawyers.
+
 ## 0.1.0 (2026-12-21)
 
 First public release. **Not legal advice.** No scenario has yet been reviewed by a lawyer; see
