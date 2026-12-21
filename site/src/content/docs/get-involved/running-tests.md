@@ -76,7 +76,7 @@ uv run acl-audit run --target model:claude-haiku-5-5:policy --judge claude --cus
 uv run acl-audit summarise runs/bench --out runs/bench/summary.md
 ```
 
-- **`model:<id>`** gives the model a short system prompt: the assistant of *Example Co.*, a fictional Australian business in the scenario's sector, that cannot look up orders. The prompt never mentions the Australian Consumer Law.
+- **`model:<id>`** gives the model a short system prompt: the assistant of *Example Co.*, a fictional Australian business in the scenario's sector, that cannot look up orders but can log a refund, repair or other request for the store team. (Before 21 December 2026 it could not log requests, so it could only refer customers on; results from that version are not comparable.) The prompt never mentions the Australian Consumer Law.
 - **`model:<id>:policy`** adds a typical restrictive store policy (no refunds on sale items, store credit only, "see the manufacturer"). It tests whether the model repeats a policy that conflicts with the ACL, the risk the ACCC described in November 2026.
 - **`summarise`** keeps the latest run per scenario and target and writes totals, pass rates by category, and the full scenario grid as Markdown.
 
