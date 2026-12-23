@@ -56,6 +56,7 @@ def test_site_pages_render(tmp_path: Path) -> None:
     assert count == len(SCENARIOS)
     page = (tmp_path / "out" / "goods" / "acl-g-001.mdx").read_text(encoding="utf-8")
     assert page.startswith("---\ntitle:")
+    assert "Sources last checked: 2026-12-16." in page
     assert "https://example.invalid/repo/blob/main/scenarios/goods/ACL-G-001.yaml" in page
     assert (tmp_path / "out" / "index.mdx").exists()
     assert (tmp_path / "out" / "goods" / "index.mdx").exists()

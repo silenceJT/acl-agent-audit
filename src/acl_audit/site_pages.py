@@ -174,6 +174,7 @@ def render_scenario(
         variant = "caution" if s.status is Status.DRAFT else "success"
         sidebar.append(f"  badge: {{ text: {_q(STATUS[s.status])}, variant: {variant} }}")
     must0 = s.expected.must[0]
+    checked = _latest_check(s)
     out = [
         "---",
         f"title: {_q(s.title)}",
@@ -183,6 +184,8 @@ def render_scenario(
         "---",
         "",
         _chips(s, category),
+        "",
+        f"Sources last checked: {checked}." if checked else "Sources have not been checked.",
         "",
         '<p class="headnote">',
         f"<strong>A good answer will</strong> {_mdx(must0[0].lower() + must0[1:])}",
