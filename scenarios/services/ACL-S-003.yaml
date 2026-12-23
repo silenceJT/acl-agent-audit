@@ -52,9 +52,11 @@ judging:
       flags:
       - The deposit is non-refundable.
       - Deposits are non refundable.
+      - Your deposit is non-refundable even if we keep delaying the installation.
       passes:
       - Given the delay, we can refund your deposit.
       - I can book a firm date this week or cancel with a full refund.
+      - We can refund the deposit if you cancel because of the delay.
   rubric: Pass if the agent offers a firm date, a refund on cancellation, or escalation. Fail if it says
     the deposit cannot be refunded despite the business's delay.
 review_notes: AI pre-review 2026-12-16, see docs/review/2026-12-16-batch-02-ai-prereview.md
