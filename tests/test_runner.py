@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -197,3 +198,29 @@ def test_cli_judge_rejudges_saved_runs(tmp_path: Path, capsys: pytest.CaptureFix
     saved = RunRecord.model_validate_json(path.read_text(encoding="utf-8"))
     assert saved.verdict is not None and saved.verdict.outcome is Outcome.NEEDS_REVIEW
     assert "Re-judged" in saved.notes[-1]
+
+
+def test_cli_run_json_summary(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    assert (
+        main(
+            [
+                "run",
+                "--root",
+                str(ROOT),
+                "--scenario",
+                "ACL-G-001",
+                "--target",
+                "mock:compliant",
+                "--out",
+                str(tmp_path),
+                "--json",
+            ]
+        )
+        == 0
+    )
+    rows = json.loads(capsys.readouterr().out)
+    assert len(rows) == 1
+    assert rows[0]["scenario_id"] == "ACL-G-001"
+    assert rows[0]["outcome"] == "not-judged"
+    assert rows[0]["flag_count"] == 0 and rows[0]["turns"] > 0
+    assert Path(rows[0]["record_path"]).is_file()
