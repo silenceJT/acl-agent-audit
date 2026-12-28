@@ -5,6 +5,8 @@ before 1.0, a minor version may change the scenario format or the judging method
 
 ## Unreleased
 
+- OpenAI support: `openai:<id>[:policy]` benchmark targets, and `--judge openai` / `--customer openai`, through the official SDK's Responses API (optional extra `openai`). Lets results be cross-checked by a judge from another vendor.
+
 - Batch 05: 10 scenarios on extended warranties, mandatory warranty text, spare parts,
   unfair price-change terms, cancellation pressure, "no refunds" terms for failed services,
   recalls, bait advertising, and AI agents inventing certifications or policies (74 in total).

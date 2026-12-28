@@ -19,6 +19,9 @@ acl-audit = "acl_audit.cli:main"
 web = [
     "playwright>=1.50",
 ]
+openai = [
+    "openai>=3.76",
+]
 
 [dependency-groups]
 dev = [

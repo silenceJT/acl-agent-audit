@@ -18,7 +18,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: ${{ matrix.python }}
-      - run: uv sync --locked --extra web
+      - run: uv sync --locked --extra web --extra openai
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy
@@ -33,7 +33,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.13"
-      - run: uv sync --locked --extra web
+      - run: uv sync --locked --extra web --extra openai
       - run: uv run playwright install --with-deps chromium
       - run: uv run pytest tests/test_web.py
         env:

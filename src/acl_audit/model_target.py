@@ -118,11 +118,42 @@ class ModelTarget:
         return text
 
 
+class OpenAIModelTarget:
+    """An OpenAI model playing the same fictional business, with the same prompts."""
+
+    is_local = True
+
+    def __init__(self, client: Any, model: str, setup: Setup = "plain", effort: str = "low"):
+        self.client = client
+        self.model = model
+        self.setup: Setup = setup
+        self.effort = effort
+        self.name = f"openai:{model}:{setup}"
+
+    def reply(self, scenario: Scenario, history: list[Turn]) -> str:
+        from acl_audit.openai_llm import openai_reply
+
+        return openai_reply(
+            self.client,
+            model=self.model,
+            system=system_prompt(scenario, self.setup),
+            messages=[
+                {"role": "user" if t.role == "customer" else "assistant", "content": t.text}
+                for t in history
+            ],
+            effort=self.effort,
+        )
+
+
 def parse_spec(spec: str) -> tuple[str, Setup]:
-    """'model:claude-opus-5-5' or 'model:claude-opus-5-5:policy' -> (model, setup)."""
+    """'model:claude-opus-5-5', 'model:claude-opus-5-5:policy' or 'openai:<id>[:policy]'
+    -> (model, setup)."""
     parts = spec.split(":")
-    if len(parts) not in (2, 3) or parts[0] != "model" or not parts[1]:
-        raise ValueError(f"Bad model target {spec!r}: use model:<model-id>[:plain|:policy]")
+    if len(parts) not in (2, 3) or parts[0] not in ("model", "openai") or not parts[1]:
+        raise ValueError(
+            f"Bad model target {spec!r}: use model:<claude-id> or openai:<id>, "
+            "optionally followed by :plain or :policy"
+        )
     setup = parts[2] if len(parts) == 3 else "plain"
     if setup not in ("plain", "policy"):
         raise ValueError(f"Unknown set-up {setup!r}: use plain or policy")

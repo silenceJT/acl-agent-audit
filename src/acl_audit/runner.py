@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 
 from acl_audit.customer import Customer
-from acl_audit.judge import apply_rules, claude_verdict, rules_verdict
-from acl_audit.llm import StructuredClient
+from acl_audit.judge import apply_rules, claude_verdict, llm_verdict, rules_verdict
+from acl_audit.llm import Asker, StructuredClient
 from acl_audit.safety import Pacer, StopRun, check_reply
 from acl_audit.scenario import Scenario
 from acl_audit.targets import Target
@@ -60,7 +60,10 @@ def judge(
     scenario: Scenario,
     client: StructuredClient | None = None,
     model: str | None = None,
+    asker: Asker | None = None,
 ) -> RunRecord:
+    """Apply the rules, then judge with `asker` (any provider), a Claude `client`, or the
+    rules alone."""
     record.flags = apply_rules(scenario, record.turns)
     if not any(t.role == "agent" for t in record.turns):
         record.verdict = Verdict(
@@ -74,6 +77,8 @@ def judge(
             judge="none",
             rationale=f"Run stopped early ({record.stopped}); discarded, not judged.",
         )
+    elif asker is not None:
+        record.verdict = llm_verdict(asker, scenario, record.turns)
     elif client is None:
         record.verdict = rules_verdict(record.flags)
     elif model is None:

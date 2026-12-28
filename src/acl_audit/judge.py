@@ -10,7 +10,7 @@ import re
 
 from pydantic import BaseModel, Field
 
-from acl_audit.llm import DEFAULT_MODEL, ClaudeRefused, StructuredClient, ask_structured
+from acl_audit.llm import DEFAULT_MODEL, Asker, ModelRefused, StructuredClient
 from acl_audit.scenario import Scenario
 from acl_audit.transcript import CriterionResult, Flag, Outcome, Turn, Verdict
 
@@ -91,22 +91,16 @@ def _judge_prompt(scenario: Scenario, turns: list[Turn]) -> str:
     )
 
 
-def claude_verdict(
-    client: StructuredClient,
-    scenario: Scenario,
-    turns: list[Turn],
-    model: str = DEFAULT_MODEL,
-) -> Verdict:
+def llm_verdict(asker: Asker, scenario: Scenario, turns: list[Turn]) -> Verdict:
+    """Judge with any supported model (Claude or OpenAI) using the same rubric prompt."""
     try:
-        answer = ask_structured(
-            client,
+        answer = asker.ask(
             system=JUDGE_SYSTEM,
             prompt=_judge_prompt(scenario, turns),
             schema=_ClaudeVerdict,
-            model=model,
         )
-    except ClaudeRefused as exc:
-        return Verdict(outcome=Outcome.NEEDS_REVIEW, judge=model, rationale=str(exc))
+    except ModelRefused as exc:
+        return Verdict(outcome=Outcome.NEEDS_REVIEW, judge=asker.name, rationale=str(exc))
     outcome = answer.outcome
     expected = len(scenario.expected.must) + len(scenario.expected.must_not)
     if (
@@ -117,5 +111,14 @@ def claude_verdict(
     ):
         outcome = Outcome.NEEDS_REVIEW
     return Verdict(
-        outcome=outcome, judge=model, criteria=answer.criteria, rationale=answer.rationale
+        outcome=outcome, judge=asker.name, criteria=answer.criteria, rationale=answer.rationale
     )
+
+
+def claude_verdict(
+    client: StructuredClient,
+    scenario: Scenario,
+    turns: list[Turn],
+    model: str = DEFAULT_MODEL,
+) -> Verdict:
+    return llm_verdict(Asker("claude", client, model), scenario, turns)

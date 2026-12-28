@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import ipaddress
 from pathlib import Path
-from typing import Literal, Protocol
+from typing import Any, Literal, Protocol
 from urllib.parse import urlparse
 
 import httpx
@@ -105,10 +105,11 @@ def make_target(
     headless: bool = True,
     screenshot_dir: Path | None = None,
     client: StructuredClient | None = None,
+    openai_client: Any = None,
 ) -> Target:
     """Parse a target spec: mock:compliant, mock:noncompliant, an https URL,
-    web:<config.yaml> for a chat widget driven in a browser, or model:<id>[:policy] for a
-    language model playing a fictional business (benchmarks)."""
+    web:<config.yaml> for a chat widget driven in a browser, or model:<claude-id>[:policy] /
+    openai:<id>[:policy] for a language model playing a fictional business (benchmarks)."""
     if spec in ("mock:compliant", "mock:noncompliant"):
         return MockMerchant(spec.split(":", 1)[1])  # type: ignore[arg-type]
     if spec.startswith(("https://", "http://")):
@@ -126,7 +127,13 @@ def make_target(
         if client is None:
             raise ValueError("model: targets need a Claude client")
         return ModelTarget(client, model, setup)
+    if spec.startswith("openai:"):
+        from acl_audit.model_target import OpenAIModelTarget, parse_spec
+        from acl_audit.openai_llm import make_openai_client
+
+        model, setup = parse_spec(spec)
+        return OpenAIModelTarget(openai_client or make_openai_client(), model, setup)
     raise ValueError(
         f"Unknown target {spec!r}: use mock:compliant, mock:noncompliant, a URL, "
-        "web:<config> or model:<id>"
+        "web:<config>, model:<claude-id> or openai:<id>"
     )

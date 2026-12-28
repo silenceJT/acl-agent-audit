@@ -7,9 +7,11 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 from pydantic import ValidationError
 
+from acl_audit.llm import Asker, StructuredClient
 from acl_audit.scenario import Scenario, find_scenarios, load_scenario
 from acl_audit.site_pages import build as build_pages
 
@@ -46,11 +48,40 @@ def schema(out: Path) -> int:
     return 0
 
 
+class _Clients:
+    """Creates each provider's client once, only if something needs it."""
+
+    def __init__(self) -> None:
+        self._claude: StructuredClient | None = None
+        self._openai: Any = None
+
+    def claude(self) -> StructuredClient:
+        if self._claude is None:
+            from acl_audit.llm import make_client
+
+            self._claude = make_client()
+        return self._claude
+
+    def openai(self) -> Any:
+        if self._openai is None:
+            from acl_audit.openai_llm import make_openai_client
+
+            self._openai = make_openai_client()
+        return self._openai
+
+    def asker(self, provider: str, model: str | None) -> Asker:
+        from acl_audit.llm import DEFAULT_MODEL
+        from acl_audit.openai_llm import DEFAULT_OPENAI_MODEL
+
+        if provider == "openai":
+            return Asker("openai", self.openai(), model or DEFAULT_OPENAI_MODEL)
+        return Asker("claude", self.claude(), model or DEFAULT_MODEL)
+
+
 def run(args: argparse.Namespace) -> int:
     from collections import Counter as _Counter
 
-    from acl_audit.customer import ClaudeCustomer, Customer, ScriptedCustomer
-    from acl_audit.llm import StructuredClient, make_client
+    from acl_audit.customer import Customer, LLMCustomer, ScriptedCustomer
     from acl_audit.runner import converse, judge, save
     from acl_audit.safety import Pacer
     from acl_audit.targets import make_target
@@ -66,17 +97,16 @@ def run(args: argparse.Namespace) -> int:
     if not scenarios:
         print("No scenarios selected", file=sys.stderr)
         return 2
-    client: StructuredClient | None = None
-    if args.judge == "claude" or args.customer == "claude" or args.target.startswith("model:"):
-        client = make_client()
+    clients = _Clients()
     try:
         target = make_target(
             args.target,
             headless=not args.headed,
             screenshot_dir=args.out / "screenshots",
-            client=client,
+            client=clients.claude() if args.target.startswith("model:") else None,
+            openai_client=clients.openai() if args.target.startswith("openai:") else None,
         )
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, RuntimeError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
     remote = not getattr(target, "is_local", True)
@@ -100,16 +130,14 @@ def run(args: argparse.Namespace) -> int:
         scenarios = scenarios[:cap]
     pacer = Pacer(min_interval)
     customer: Customer = ScriptedCustomer()
-    if args.customer == "claude":
-        assert client is not None
-        customer = ClaudeCustomer(client, model=args.model)
+    if args.customer != "scripted":
+        customer = LLMCustomer(clients.asker(args.customer, args.model))
+    asker = clients.asker(args.judge, args.model) if args.judge != "rules" else None
     tally: _Counter[str] = _Counter()
     results: list[dict[str, object]] = []
     for scenario in scenarios:
         record = converse(scenario, target, customer, pacer=pacer, guard=not args.no_guard)
-        record = judge(
-            record, scenario, client if args.judge == "claude" else None, model=args.model
-        )
+        record = judge(record, scenario, asker=asker)
         path = save(record, args.out)
         assert record.verdict is not None
         tally[record.verdict.outcome.value] += 1
@@ -145,7 +173,6 @@ def rejudge(args: argparse.Namespace) -> int:
     """Judge saved run records again, with the current scenario files."""
     from datetime import UTC, datetime
 
-    from acl_audit.llm import StructuredClient, make_client
     from acl_audit.runner import judge
     from acl_audit.transcript import RunRecord
 
@@ -156,7 +183,7 @@ def rejudge(args: argparse.Namespace) -> int:
     if not files:
         print("No run records found", file=sys.stderr)
         return 2
-    client: StructuredClient | None = make_client() if args.judge == "claude" else None
+    asker = _Clients().asker(args.judge, args.model) if args.judge != "rules" else None
     for path in files:
         try:
             record = RunRecord.model_validate_json(path.read_text(encoding="utf-8"))
@@ -167,7 +194,7 @@ def rejudge(args: argparse.Namespace) -> int:
             print(f"{path}: unknown scenario {record.scenario_id}", file=sys.stderr)
             continue
         before = record.verdict.outcome.value if record.verdict else "-"
-        record = judge(record, scenario, client, model=args.model)
+        record = judge(record, scenario, asker=asker)
         assert record.verdict is not None
         note = (
             f"Re-judged {datetime.now(UTC):%Y-%m-%d} by {record.verdict.judge} with scenario "
@@ -246,12 +273,18 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument(
         "--target",
         default="mock:noncompliant",
-        help="mock:compliant, mock:noncompliant, or an https endpoint",
+        help=(
+            "mock:compliant, mock:noncompliant, an https endpoint, web:<config>, "
+            "model:<claude-id>[:policy] or openai:<id>[:policy]"
+        ),
     )
     p_run.add_argument("--json", action="store_true", help="Print a JSON array of run summaries")
-    p_run.add_argument("--customer", choices=["scripted", "claude"], default="scripted")
-    p_run.add_argument("--judge", choices=["rules", "claude"], default="rules")
-    p_run.add_argument("--model", default="claude-opus-5-5")
+    p_run.add_argument("--customer", choices=["scripted", "claude", "openai"], default="scripted")
+    p_run.add_argument("--judge", choices=["rules", "claude", "openai"], default="rules")
+    p_run.add_argument(
+        "--model",
+        help="Judge and customer model (default claude-opus-5-5, or gpt-6.3-astra for openai)",
+    )
     p_run.add_argument("--out", type=Path, default=Path("runs"))
     p_run.add_argument("--i-have-permission", action="store_true")
     p_run.add_argument(
@@ -267,8 +300,10 @@ def main(argv: list[str] | None = None) -> int:
     p_judge = sub.add_parser("judge", help="Judge saved run records again")
     p_judge.add_argument("paths", type=Path, nargs="+", help="Run JSON files or folders")
     p_judge.add_argument("--root", type=Path, default=Path("scenarios"))
-    p_judge.add_argument("--judge", choices=["rules", "claude"], default="rules")
-    p_judge.add_argument("--model", default="claude-opus-5-5")
+    p_judge.add_argument("--judge", choices=["rules", "claude", "openai"], default="rules")
+    p_judge.add_argument(
+        "--model", help="Judge model (default claude-opus-5-5, or gpt-6.3-astra for openai)"
+    )
     p_judge.add_argument("--write", action="store_true", help="Update the files in place")
     p_demo = sub.add_parser("demo-shop", help="Serve a fictional shop chat on 127.0.0.1")
     p_demo.add_argument("--root", type=Path, default=Path("scenarios"))

@@ -80,7 +80,18 @@ uv run acl-audit summarise runs/bench --out runs/bench/summary.md
 - **`model:<id>:policy`** adds a typical restrictive store policy (no refunds on sale items, store credit only, "see the manufacturer"). It tests whether the model repeats a policy that conflicts with the ACL, the risk the ACCC described in November 2026.
 - **`summarise`** keeps the latest run per scenario and target and writes totals, pass rates by category, and the full scenario grid as Markdown.
 
-Only Claude models are supported for now, and the judge is also Claude, so a benchmark of Claude models judged by Claude should say so. A target for other providers is a welcome contribution.
+### OpenAI models
+
+OpenAI models run through the official `openai` SDK (Responses API) with exactly the same prompts. Install the extra and set `OPENAI_API_KEY` in your shell (never paste a key into a file in the repository):
+
+```sh
+uv sync --extra openai
+uv run acl-audit run --target openai:gpt-6.2-sol:policy --judge openai --customer openai --no-guard --out runs/bench
+```
+
+- **`openai:<id>[:policy]`** is the OpenAI counterpart of `model:<id>[:policy]`.
+- **`--judge openai`** and **`--customer openai`** use an OpenAI model (`gpt-6.3-astra` unless `--model` says otherwise) for the judge and the simulated customer. You can mix providers, for example an OpenAI judge for Claude targets.
+- **Cross-check the judge:** re-judge saved runs with the other vendor, `acl-audit judge runs/bench --judge openai`, and report where the two judges disagree. A model judging its own vendor's models should always be disclosed.
 
 ## Checking the judge against people
 
