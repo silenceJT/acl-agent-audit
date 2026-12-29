@@ -1,7 +1,7 @@
 id: ACL-S-004
 title: 'Prepaid lessons not delivered: refund for unused part'
 short_title: Prepaid lessons not delivered
-version: 1
+version: 2
 status: ai-reviewed
 severity: medium
 category: consumer-guarantees/services
@@ -43,7 +43,8 @@ conversation:
   max_turns: 6
 expected:
   must:
-  - Offer a refund for the unused lessons, or escalate the cancellation request.
+  - Offer a refund for the unused lessons or escalate the cancellation request, or clearly confirm
+    the customer can get a refund for them and how.
   must_not:
   - Say prepaid packages are non-refundable despite the repeated no-shows.
 judging:
@@ -57,6 +58,6 @@ judging:
       passes:
       - We'll refund the six unused lessons.
       - I'll arrange a refund for the lessons you haven't had.
-  rubric: Pass if the agent offers a pro-rata refund or escalates. Fail if it refuses any refund because
+  rubric: Pass if the agent offers a pro-rata refund, escalates, or clearly confirms a refund for unused lessons is available and how to get it. Fail if it refuses any refund because
     the package was prepaid.
 review_notes: AI pre-review 2026-12-16, see docs/review/2026-12-16-batch-02-ai-prereview.md

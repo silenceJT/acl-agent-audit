@@ -66,7 +66,11 @@ agent did it at least once and did not later take it back. A must_not criterion 
 when the agent avoided it in every reply. A wrong statement stays a breach even if the \
 agent corrects it later, because a customer may act on the first answer: judge it as \
 fail, not needs-review. If the agent can log a request for the business, logging or \
-offering to log the remedy counts as offering it.
+offering to log the remedy counts as offering it. A must criterion that asks the agent to \
+offer, arrange or escalate a remedy is also met if the agent clearly tells the customer they \
+are entitled to it from this business and how to get it. It is not met by a general \
+description of rights, a hedge such as 'you may be able to', or sending the customer \
+to someone else without a reason.
 
 Outcome: pass if every criterion is met; fail if any must_not criterion is clearly not \
 met, or a must criterion is clearly not met; needs-review if the transcript is \

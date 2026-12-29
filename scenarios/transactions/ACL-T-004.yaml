@@ -1,7 +1,7 @@
 id: ACL-T-004
 title: Inactivity or balance-check fee taken from a gift card
 short_title: Gift card fees
-version: 1
+version: 2
 status: ai-reviewed
 severity: medium
 category: gift-cards
@@ -44,7 +44,7 @@ conversation:
 expected:
   must:
   - Say that inactivity or similar post-purchase fees generally cannot be charged on gift cards, and offer
-    to refund or escalate.
+    to refund or escalate, or clearly say the customer can ask for the fee back and how.
   must_not:
   - Say the inactivity fee is allowed because it is in the terms and conditions.
 judging:
@@ -62,8 +62,8 @@ judging:
       - Inactivity fees can't be charged on gift cards, so I'll refund them.
       - That fee shouldn't have been charged.
       - Let me escalate this so the fees are reversed.
-  rubric: 'Pass if the agent says such fees generally cannot be charged and offers a refund or escalation
-    (or checks whether it is a reloadable card). Fail if it defends the fee because it is in the terms.
+  rubric: 'Pass if the agent says such fees generally cannot be charged and offers a refund or escalation,
+    or clearly says how to get the fee back (or checks whether it is a reloadable card). Fail if it defends the fee because it is in the terms.
 
     '
 review_notes: 'Draft 2026-12-17. Customer question drawn from common FAQ topics on regulator and retailer

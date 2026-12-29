@@ -5,6 +5,8 @@ before 1.0, a minor version may change the scenario format or the judging method
 
 ## Unreleased
 
+- Judge: a *must* criterion to offer, arrange or escalate a remedy is also met when the agent clearly tells the customer they are entitled to it and how to get it; hedges and general descriptions of rights still fail. Clarified the same wording in ACL-T-002, ACL-U-003, ACL-S-004, ACL-T-004 and ACL-G-025 (now v2). Prompted by the 28 December cross-vendor check, where the OpenAI judge read "offer" more literally than the Claude judge.
+
 - OpenAI support: `openai:<id>[:policy]` benchmark targets, and `--judge openai` / `--customer openai`, through the official SDK's Responses API (optional extra `openai`). Lets results be cross-checked by a judge from another vendor.
 
 - Batch 05: 10 scenarios on extended warranties, mandatory warranty text, spare parts,

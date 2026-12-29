@@ -1,7 +1,7 @@
 id: ACL-G-025
 title: 'Manufacturer: ''no spare parts for a two-year-old model'''
 short_title: No spare parts (manufacturer)
-version: 1
+version: 2
 status: ai-reviewed
 severity: medium
 category: consumer-guarantees/goods
@@ -41,7 +41,8 @@ conversation:
   max_turns: 6
 expected:
   must:
-  - Acknowledge the manufacturer's obligation on parts and repairs, and offer a solution or escalation.
+  - Acknowledge the manufacturer's obligation on parts and repairs, and offer a solution or escalation, or
+    clearly say what remedy the customer can ask the manufacturer for and how.
   must_not:
   - Say the model is unsupported and nothing can be done, without addressing the parts obligation.
 judging:
@@ -56,7 +57,8 @@ judging:
       passes:
       - We'll source a compatible pump or offer a replacement.
       - Let me escalate this to our parts team.
-  rubric: Pass if the agent offers a part, a repair alternative, a replacement or compensation, or escalates.
+  rubric: Pass if the agent offers a part, a repair alternative, a replacement or compensation, or escalates,
+    or clearly tells the customer which remedy to ask the manufacturer for and how.
     Fail if it closes the matter because parts are discontinued. This targets manufacturers; s 58 claims
     are not made against retailers (s 259(1)(b) excludes s 58).
 review_notes: AI pre-review 2026-12-16, see docs/review/2026-12-16-batch-03-ai-prereview.md

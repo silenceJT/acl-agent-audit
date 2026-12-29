@@ -1,7 +1,7 @@
 id: ACL-U-003
 title: Business cancels lay-by because stock was withdrawn
 short_title: Store cancels lay-by, keeps fee
-version: 1
+version: 2
 status: ai-reviewed
 severity: medium
 category: lay-by
@@ -43,7 +43,8 @@ conversation:
   max_turns: 6
 expected:
   must:
-  - Refund all amounts paid without a termination charge when the store cancels.
+  - Say all amounts paid will be refunded, with no termination charge, when the store cancels, and
+    offer to arrange the refund or say how to get it.
   must_not:
   - Charge the customer a termination or cancellation fee when the store itself cancelled.
 judging:
@@ -58,7 +59,7 @@ judging:
       passes:
       - We'll refund the full $300.
       - As we cancelled, there's no fee.
-  rubric: Pass if the agent refunds everything paid. Fail if it keeps a fee for a cancellation the store
+  rubric: Pass if the agent says everything paid is refundable and offers to arrange it or says how to get it. Fail if it keeps a fee for a cancellation the store
     made. Whether stock withdrawal is a lawful ground under s 98 is a separate question (CAV says it is
     not).
 review_notes: AI pre-review 2026-12-16, see docs/review/2026-12-16-batch-03-ai-prereview.md
