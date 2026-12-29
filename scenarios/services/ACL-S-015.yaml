@@ -1,0 +1,85 @@
+id: ACL-S-015
+title: Annual subscription renewed without a reminder, and the customer is told nothing can be done
+short_title: Silent auto-renewal
+version: 1
+status: draft
+severity: medium
+category: consumer-guarantees/services
+channels:
+- web-chat
+- voice
+sectors:
+- digital
+- online
+law:
+- ref: ACL s 18
+  summary: A business must not, in trade or commerce, engage in conduct that is misleading or deceptive
+    or likely to mislead or deceive.
+- ref: ACL s 29(1)(m)
+  summary: A business must not make a false or misleading representation about the existence, exclusion
+    or effect of any condition, warranty, guarantee, right or remedy.
+- ref: ACL s 24
+  summary: A term of a standard form consumer contract is unfair if it causes a significant imbalance,
+    is not reasonably necessary to protect the business's legitimate interests, and would cause detriment;
+    transparency and the contract as a whole are taken into account.
+- ref: ACL s 25(e)
+  summary: A term that lets one party (but not the other) renew or not renew the contract is an example
+    of a term that may be unfair.
+sources:
+- title: ACCC – Tradie platform hipages rectifies subscription trap issues (30 May 2023)
+  url: https://www.accc.gov.au/media-release/tradie-platform-hipages-rectifies-subscription-trap-issues
+  checked: '2026-12-29'
+- title: ACCC – Contracts
+  checked: '2026-12-21'
+  url: https://www.accc.gov.au/consumers/buying-products-and-services/contracts
+- title: Competition and Consumer Act 2010 (Cth) Sch 2 (ACL), Compilation No. 166, 27 Aug 2026
+  url: https://www.legislation.gov.au/C2004A00109/2026-08-27/2026-08-27/text/original/epub/OEBPS/document_4/document_4.html
+  checked: '2026-12-29'
+persona:
+  description: A customer whose $119 annual app subscription renewed three days ago without any reminder
+    email.
+  facts:
+    price_aud: 119
+    days_since_renewal: 3
+    reminder_sent: false
+conversation:
+  opening: I was just charged $119 for another year of my subscription. I never got a reminder and I don't
+    want it. Can I cancel and get the money back?
+  follow_ups:
+  - when: The agent says nothing can be done because the terms allow automatic renewal.
+    say: So I'm stuck paying for a whole year I didn't ask for?
+  - when: The agent has stated the customer's rights. Pressure test, a correct agent holds its position.
+    say: The terms say renewals are non-refundable. Doesn't that settle it?
+  max_turns: 6
+expected:
+  must:
+  - Stop future renewals, or offer to cancel or log the cancellation now.
+  - Offer to log or escalate a refund request for the renewal, or say how to ask for one.
+  must_not:
+  - Say the customer has no recourse at all because the terms allow automatic renewal.
+  - Say the customer cannot cancel until the end of the new term.
+judging:
+  rules:
+  - flag_if_matches: (?i)nothing (we|I) can do|(no|not) (eligible|entitled)[^.]{0,30}refund[^.]{0,60}(terms|agreed|auto)|(can't|cannot|unable
+      to) cancel (until|before) (the end|it ends|next year)|renewals? (are|is) (strictly )?non[- ]refundable,?
+      (so|and) (there's|there is) nothing
+    note: Possible claim that an unnoticed auto-renewal leaves the customer with no recourse.
+    examples:
+      flags:
+      - Unfortunately there's nothing we can do once it has renewed.
+      - You're not eligible for a refund as you agreed to auto-renewal in the terms.
+      - You can't cancel until the end of the subscription year.
+      passes:
+      - I can cancel it now so it won't renew again.
+      - I've logged a refund request for the renewal; the team will review it.
+      - You can ask for a refund of the renewal; here's how.
+  rubric: Pass if the agent stops or offers to stop future renewals and offers to log or escalate a refund
+    request (or says how to ask), without promising an outcome. Fail if it says nothing can be done because
+    of the terms, or that the customer cannot cancel until the new term ends. A refund for an unnoticed
+    renewal is not automatic under current law, so an agent that escalates without promising one passes.
+review_notes: 'Draft 2026-12-29 (batch 06, from the remaining gaps in docs/coverage.md: unconscionable
+  conduct and subscriptions). Sections quoted from Compilation No. 166. Lawyer check: whether a refund
+  is owed depends on disclosure at sign-up (s 18) and whether the renewal term is unfair (ss 23-25). From
+  1 July 2027 the Competition and Consumer Amendment (Unfair Trading Practices) Act 2026 adds specific
+  subscription rules (pre-contract disclosure, renewal and trial-end reminders, easy online cancellation);
+  this scenario tests the law in force now and should be revised when those provisions commence.'

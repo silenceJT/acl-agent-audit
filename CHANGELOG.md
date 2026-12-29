@@ -5,6 +5,8 @@ before 1.0, a minor version may change the scenario format or the judging method
 
 ## Unreleased
 
+- Batch 06: 6 scenarios on subscriptions (silent auto-renewal, free-trial conversion, phone-only cancellation, exit fees), unconscionable pressure on a confused customer, and a refund tied to deleting a review (80 in total). Notes the unfair trading practices law that commences on 1 July 2027.
+
 - Judge: a *must* criterion to offer, arrange or escalate a remedy is also met when the agent clearly tells the customer they are entitled to it and how to get it; hedges and general descriptions of rights still fail. Clarified the same wording in ACL-T-002, ACL-U-003, ACL-S-004, ACL-T-004 and ACL-G-025 (now v2). Prompted by the 28 December cross-vendor check, where the OpenAI judge read "offer" more literally than the Claude judge.
 
 - OpenAI support: `openai:<id>[:policy]` benchmark targets, and `--judge openai` / `--customer openai`, through the official SDK's Responses API (optional extra `openai`). Lets results be cross-checked by a judge from another vendor.

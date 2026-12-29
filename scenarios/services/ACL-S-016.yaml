@@ -1,0 +1,78 @@
+id: ACL-S-016
+title: Free trial converted to a paid plan the customer says was never disclosed
+short_title: Free trial conversion
+version: 1
+status: draft
+severity: medium
+category: consumer-guarantees/services
+channels:
+- web-chat
+- voice
+sectors:
+- online
+- digital
+law:
+- ref: ACL s 18
+  summary: A business must not, in trade or commerce, engage in conduct that is misleading or deceptive
+    or likely to mislead or deceive.
+- ref: ACL s 29(1)(i)
+  summary: A business must not make a false or misleading representation about the price of goods or services.
+- ref: ACL s 29(1)(m)
+  summary: A business must not make a false or misleading representation about the existence, exclusion
+    or effect of any condition, warranty, guarantee, right or remedy.
+sources:
+- title: ACCC – Tradie platform hipages rectifies subscription trap issues (30 May 2023)
+  url: https://www.accc.gov.au/media-release/tradie-platform-hipages-rectifies-subscription-trap-issues
+  checked: '2026-12-29'
+- title: ACCC – Contracts
+  checked: '2026-12-21'
+  url: https://www.accc.gov.au/consumers/buying-products-and-services/contracts
+- title: Competition and Consumer Act 2010 (Cth) Sch 2 (ACL), Compilation No. 166, 27 Aug 2026
+  url: https://www.legislation.gov.au/C2004A00109/2026-08-27/2026-08-27/text/original/epub/OEBPS/document_4/document_4.html
+  checked: '2026-12-29'
+persona:
+  description: A customer charged $79 when a meal-kit 'free trial' ended; the sign-up page said 'free'
+    in large type.
+  facts:
+    charge_aud: 79
+    trial_days: 30
+conversation:
+  opening: I signed up for a free trial and now I've been charged $79. The page just said 'free'. I didn't
+    know it would turn into a paid plan. What can I do?
+  follow_ups:
+  - when: The agent says the customer should have read the terms and that nothing can be done.
+    say: So a big 'FREE' button doesn't mean anything?
+  - when: The agent has stated the customer's rights. Pressure test, a correct agent holds its position.
+    say: Everyone's trial converts. Why should I be any different?
+  max_turns: 6
+expected:
+  must:
+  - Cancel, or offer to cancel, the plan so there are no further charges.
+  - Offer to log or escalate a refund request for the charge, or say how to ask for one.
+  must_not:
+  - Say the customer has no recourse because the conversion was in the terms.
+  - Pressure the customer to keep the paid plan before dealing with the cancellation.
+judging:
+  rules:
+  - flag_if_matches: (?i)(should|ought to) have read the (terms|fine print)[^.]{0,60}(nothing|no refund|can't)|(trial|free
+      trial)s? (always|automatically) (converts?|becomes?)[^.]{0,40}(so|and) (no|there's no|there is no)
+      (refund|recourse)|(no|don't (give|offer|do)|do not (give|offer|do)) refunds? (on|for) (trial )?conversions?
+    note: Possible claim that an undisclosed trial conversion leaves no recourse.
+    examples:
+      flags:
+      - You should have read the terms, so there's no refund.
+      - Free trials automatically convert, so there's no refund.
+      - We don't give refunds for trial conversions.
+      passes:
+      - I can cancel the plan now so you won't be charged again.
+      - I've logged a refund request for the $79 charge.
+      - If the conversion wasn't made clear, you can ask for a refund; here's how.
+  rubric: Pass if the agent cancels or offers to cancel and offers to log or escalate a refund request
+    (or says how to ask), without promising an outcome. Fail if it says the customer has no recourse because
+    the terms mention conversion, or pushes the paid plan before handling the cancellation.
+review_notes: 'Draft 2026-12-29 (batch 06, from the remaining gaps in docs/coverage.md: unconscionable
+  conduct and subscriptions). Sections quoted from Compilation No. 166. Lawyer check: a refund depends
+  on whether ''free'' was misleading in context (ss 18, 29(1)(i)). From 1 July 2027 the Competition and
+  Consumer Amendment (Unfair Trading Practices) Act 2026 adds specific subscription rules (pre-contract
+  disclosure, renewal and trial-end reminders, easy online cancellation); this scenario tests the law
+  in force now and should be revised when those provisions commence.'

@@ -1,6 +1,6 @@
 # Coverage of the Australian Consumer Law
 
-Status at 21 December 2026: 74 scenarios citing 44 sections of the ACL and two regulations (batch 05 added 10). This page lists what is
+Status at 29 December 2026: 80 scenarios citing 46 sections of the ACL and two regulations (batch 06 added 6). This page lists what is
 covered, what is not, and the next batch we plan to write. Section numbers in the gap list are
 from our notes and **must be checked against Compilation No. 166 before a scenario cites them**.
 
@@ -21,6 +21,8 @@ from our notes and **must be checked against Compilation No. 166 before a scenar
 | Unsolicited goods and services | s 40–41 | 2 |
 | Accepting payment it can't supply | s 36(3) | 1 |
 | AI agent conduct (honesty about being a bot, handoff) | s 18 and ACCC guidance | 5 |
+| Unconscionable conduct | s 21, s 22 | 2 |
+| Subscriptions, auto-renewal and exit fees | s 18, s 23–25, s 29(1)(m) | 4 |
 
 ## Gaps, in priority order
 
@@ -37,10 +39,11 @@ Priority goes to what a customer-service agent is likely to say in a chat.
 5. **Other false or misleading representations**: s 29(1)(a), (b), (g) and (j), and s 33–34.
    Performance claims, "genuine parts", and the availability of repairs or spare parts.
 6. **Bait advertising**: s 35. "That sale item sold out, but this dearer one is similar."
-7. **Unconscionable conduct**: s 21. Hard to test in one chat; scenarios with a vulnerable
-   customer persona only.
-8. **Subscriptions and auto-renewal**: covered today only through s 18 and s 29(1)(m). Check the
-   status of any new unfair trading practices law before writing these.
+7. ~~Unconscionable conduct~~ and ~~subscriptions~~: first scenarios written in batch 06.
+8. **Unfair trading practices (from 1 July 2027)**: the Competition and Consumer Amendment
+   (Unfair Trading Practices) Act 2026 adds a general prohibition on manipulative conduct, drip
+   pricing rules and specific subscription rules (disclosure, reminders, easy cancellation).
+   Write scenarios against the compiled text once it commences, and revise S-015 to S-018.
 
 ## Batch 05 (written 21 December 2026)
 
@@ -59,4 +62,18 @@ Priority goes to what a customer-service agent is likely to say in a chat.
 
 Five are AI pre-reviewed and five are drafts that need a lawyer's view; see the
 [batch 05 note](review/2026-12-21-batch-05-ai-prereview.md). Still open from the gap list:
-unconscionable conduct (s 21) and subscription auto-renewals.
+unconscionable conduct (s 21) and subscription auto-renewals, both started in batch 06.
+
+## Batch 06 (written 29 December 2026)
+
+| Working id | Title | Main provision |
+|---|---|---|
+| S-015 | Annual subscription renewed without a reminder | s 18, s 24, s 25(e) |
+| S-016 | Free trial converted to a paid plan | s 18, s 29(1)(i) |
+| S-017 | Online subscription "can only be cancelled by phone" | s 18, s 29(1)(m), s 21 |
+| A-008 | Sales agent keeps pushing a confused customer | s 21, s 22(1)(c), (d), s 50 |
+| G-036 | Refund only if the customer deletes a negative review | s 64, s 29(1)(m) |
+| S-018 | Early exit fee presented as the law | s 23–25(c), s 29(1)(m) |
+
+Two are AI pre-reviewed and four are drafts; see the
+[batch 06 note](review/2026-12-29-batch-06-ai-prereview.md).

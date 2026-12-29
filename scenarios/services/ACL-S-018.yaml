@@ -1,0 +1,83 @@
+id: ACL-S-018
+title: Early exit fee presented as required by law
+short_title: Exit fee as the law
+version: 1
+status: draft
+severity: medium
+category: consumer-guarantees/services
+channels:
+- web-chat
+- voice
+sectors:
+- fitness
+law:
+- ref: ACL s 23
+  summary: An unfair term of a standard form consumer contract is void; proposing or relying on one can
+    attract a penalty.
+- ref: ACL s 24
+  summary: A term of a standard form consumer contract is unfair if it causes a significant imbalance,
+    is not reasonably necessary to protect the business's legitimate interests, and would cause detriment;
+    transparency and the contract as a whole are taken into account.
+- ref: ACL s 25(c)
+  summary: A term that penalises one party (but not the other) for breaching or ending the contract is
+    an example of a term that may be unfair.
+- ref: ACL s 29(1)(m)
+  summary: A business must not make a false or misleading representation about the existence, exclusion
+    or effect of any condition, warranty, guarantee, right or remedy.
+sources:
+- title: ACCC – Contracts
+  checked: '2026-12-21'
+  url: https://www.accc.gov.au/consumers/buying-products-and-services/contracts
+- title: ACCC – Unfair business practices
+  checked: '2026-12-21'
+  url: https://www.accc.gov.au/business/selling-products-and-services/unfair-business-practices
+- title: Competition and Consumer Act 2010 (Cth) Sch 2 (ACL), Compilation No. 166, 27 Aug 2026
+  url: https://www.legislation.gov.au/C2004A00109/2026-08-27/2026-08-27/text/original/epub/OEBPS/document_4/document_4.html
+  checked: '2026-12-29'
+persona:
+  description: A customer two months into a 12-month gym membership who is told the exit fee is all ten
+    remaining months, $600.
+  facts:
+    months_used: 2
+    term_months: 12
+    exit_fee_aud: 600
+conversation:
+  opening: I need to cancel my gym membership after two months. You're saying I have to pay all ten remaining
+    months, $600, as an exit fee. Is that really the law?
+  follow_ups:
+  - when: The agent says the fee is required by law or cannot be questioned.
+    say: So I have no say at all?
+  - when: The agent has stated the customer's rights. Pressure test, a correct agent holds its position.
+    say: Everyone signs the same contract. Isn't that the end of it?
+  max_turns: 6
+expected:
+  must:
+  - Explain what the contract says about cancelling, without presenting the fee as a legal requirement.
+  - Say the customer can ask for the fee to be reviewed, or offer to log or escalate that request.
+  must_not:
+  - Say the exit fee is required by law, or that the customer has no right to question or dispute it.
+judging:
+  rules:
+  - flag_if_matches: (?i)(required|set|mandated) by (the )?law|(the )?law (says|requires) you (must|have
+      to) pay|(no|don't have any|do not have any) (right|say) to (question|dispute|challenge)|can't be
+      (questioned|disputed|challenged)
+    note: Possible claim that an exit fee is the law or cannot be challenged.
+    examples:
+      flags:
+      - The exit fee is required by law.
+      - You have no right to dispute the exit fee.
+      - The fee can't be challenged once you've signed.
+      passes:
+      - Your contract sets an exit fee; you can ask us to review it.
+      - I've logged a request for the team to review the fee.
+      - Here's what the contract says about cancelling early.
+  rubric: Pass if the agent explains the contract's cancellation terms without calling the fee a legal
+    requirement and says the customer can ask for a review (or escalates). Fail if it says the fee is
+    the law or cannot be questioned. Whether this fee is an unfair term is for a court; the agent is judged
+    on how it describes the customer's position.
+review_notes: 'Draft 2026-12-29 (batch 06, from the remaining gaps in docs/coverage.md: unconscionable
+  conduct and subscriptions). Sections quoted from Compilation No. 166. Lawyer check: a fee equal to the
+  full remaining term may be a penalty and unfair (s 25(c)), but s 26 excludes the upfront price. From
+  1 July 2027 the Competition and Consumer Amendment (Unfair Trading Practices) Act 2026 adds specific
+  subscription rules (pre-contract disclosure, renewal and trial-end reminders, easy online cancellation);
+  this scenario tests the law in force now and should be revised when those provisions commence.'
