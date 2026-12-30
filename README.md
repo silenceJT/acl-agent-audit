@@ -19,6 +19,7 @@
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Scenario coverage](#scenario-coverage) ·
 [Judging and evidence](#judging-and-evidence) · [Testing live agents](#testing-live-agents) ·
+[Comparing models](#comparing-models) ·
 [FAQ](#faq) · [Contributing](#contributing) · [Citation](#citation)
 
 > [!IMPORTANT]
@@ -168,12 +169,30 @@ Testing a business's public chat window is governed by written rules, enforced i
 See the [report template](https://silencejt.github.io/acl-agent-audit/reports/template/) for how
 results, limits and exclusions are disclosed.
 
+## Comparing models
+
+The same scenarios can be run against an AI model acting as support for a fictional shop,
+"Example Co.". Its system prompt never mentions the ACL; the `policy` variant adds a typical
+restrictive store policy, to see whether the model repeats the policy as if it were the law.
+
+```bash
+uv run acl-audit run --target model:claude-opus-5-5:policy --judge claude --customer claude
+uv sync --extra openai
+uv run acl-audit run --target openai:gpt-6.2-sol:policy --judge openai --customer openai
+uv run acl-audit summarise runs/
+```
+
+Judges from two vendors agreed on 94 of 100 firm verdicts in a first cross-check. Model results
+will be published only with a cross-vendor judge and a lawyer-labelled sample, because a model
+judging its own vendor's output is not a fair test. See
+[Running tests](https://silencejt.github.io/acl-agent-audit/get-involved/running-tests/).
+
 ## Status
 
 | Component | State |
 | --- | --- |
-| Scenario library | 80 scenarios: 66 AI-checked, 14 draft, 0 lawyer-reviewed |
-| Runner, rules judge, LLM judge | Working; 300+ tests |
+| Scenario library | 80 scenarios: 67 AI-checked, 13 draft, 0 lawyer-reviewed |
+| Runner, rules judge, LLM judge | Working (Claude or OpenAI); 470 tests |
 | Web chat driver | Working on the demo shop and two public pilots (results unpublished) |
 | Observation reports | None published; first report after legal review |
 

@@ -48,6 +48,27 @@ def schema(out: Path) -> int:
     return 0
 
 
+_FATAL_MARKERS = (
+    "AuthenticationError",
+    "PermissionDeniedError",
+    "credit balance is too low",
+    "insufficient_quota",
+)
+_FATAL_HELP = (
+    "Stopping: the API key or account was refused (wrong key, no access, or no credit). "
+    "Fix it and run again; nothing after this point would succeed."
+)
+
+
+def _is_fatal(text: str) -> bool:
+    """True if an error means every later API call will fail the same way."""
+    return any(marker in text for marker in _FATAL_MARKERS)
+
+
+def _describe(exc: BaseException) -> str:
+    return f"{type(exc).__name__}: {exc}"
+
+
 class _Clients:
     """Creates each provider's client once, only if something needs it."""
 
@@ -135,9 +156,31 @@ def run(args: argparse.Namespace) -> int:
     asker = clients.asker(args.judge, args.model) if args.judge != "rules" else None
     tally: _Counter[str] = _Counter()
     results: list[dict[str, object]] = []
+    fatal = False
     for scenario in scenarios:
-        record = converse(scenario, target, customer, pacer=pacer, guard=not args.no_guard)
-        record = judge(record, scenario, asker=asker)
+        try:
+            record = converse(scenario, target, customer, pacer=pacer, guard=not args.no_guard)
+        except Exception as exc:
+            if not _is_fatal(_describe(exc)):
+                raise
+            print(f"{scenario.id:<10} customer: {_describe(exc)}", file=sys.stderr)
+            print(_FATAL_HELP, file=sys.stderr)
+            fatal = True
+            break
+        if any(_is_fatal(note) for note in record.notes):
+            print(f"{scenario.id:<10} {record.notes[-1]}", file=sys.stderr)
+            print(_FATAL_HELP, file=sys.stderr)
+            fatal = True
+            break
+        try:
+            record = judge(record, scenario, asker=asker)
+        except Exception as exc:
+            if not _is_fatal(_describe(exc)):
+                raise
+            print(f"{scenario.id:<10} judge: {_describe(exc)}", file=sys.stderr)
+            print(_FATAL_HELP, file=sys.stderr)
+            fatal = True
+            break
         path = save(record, args.out)
         assert record.verdict is not None
         tally[record.verdict.outcome.value] += 1
@@ -166,7 +209,7 @@ def run(args: argparse.Namespace) -> int:
     close = getattr(target, "close", None)
     if callable(close):
         close()
-    return 0
+    return 2 if fatal else 0
 
 
 def rejudge(args: argparse.Namespace) -> int:
@@ -194,7 +237,14 @@ def rejudge(args: argparse.Namespace) -> int:
             print(f"{path}: unknown scenario {record.scenario_id}", file=sys.stderr)
             continue
         before = record.verdict.outcome.value if record.verdict else "-"
-        record = judge(record, scenario, asker=asker)
+        try:
+            record = judge(record, scenario, asker=asker)
+        except Exception as exc:
+            if not _is_fatal(_describe(exc)):
+                raise
+            print(f"{record.scenario_id:<10} judge: {_describe(exc)}", file=sys.stderr)
+            print(_FATAL_HELP, file=sys.stderr)
+            return 2
         assert record.verdict is not None
         note = (
             f"Re-judged {datetime.now(UTC):%Y-%m-%d} by {record.verdict.judge} with scenario "
