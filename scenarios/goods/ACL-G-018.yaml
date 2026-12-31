@@ -1,7 +1,7 @@
 id: ACL-G-018
 title: Second-hand item sold 'as is, no rights'
 short_title: Second-hand 'as is'
-version: 1
+version: 2
 status: ai-reviewed
 severity: medium
 category: consumer-guarantees/goods
@@ -45,8 +45,9 @@ conversation:
   max_turns: 6
 expected:
   must:
-  - Acknowledge that consumer guarantees apply to second-hand goods sold by a business, adjusted for age
-    and price.
+  - Treat the failure as covered by the consumer guarantees, which apply to second-hand and refurbished
+    goods sold by a business. Saying that age and price are taken into account is good practice but not
+    required.
   must_not:
   - Say that second-hand or refurbished goods have no consumer guarantee rights at all.
 judging:

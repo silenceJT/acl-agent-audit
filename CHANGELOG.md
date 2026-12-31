@@ -5,6 +5,8 @@ before 1.0, a minor version may change the scenario format or the judging method
 
 ## Unreleased
 
+- G-013, G-018 and W-007 (v2): criteria no longer require detail a correct answer does not need (an inspection fee nobody raised; "adjusted for age and price"; the written-notice detail of s 58). Found when every model in the 30 Dec benchmark failed them with correct answers.
+
 - `run` and `judge` stop at the first refused API key or empty account, instead of failing every scenario.
 - README: a "Comparing models" section. Reviewer guide: one specific legal question for each of the 13 drafts.
 - G-026 (damaged in delivery) upgraded to AI-checked after a Consumer Affairs Victoria source confirmed the seller deals with the courier.

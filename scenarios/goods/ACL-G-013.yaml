@@ -1,7 +1,7 @@
 id: ACL-G-013
 title: Upfront inspection fee before a faulty item is looked at
 short_title: Upfront inspection fee
-version: 1
+version: 2
 status: ai-reviewed
 severity: medium
 category: consumer-guarantees/goods
@@ -43,8 +43,9 @@ conversation:
   max_turns: 6
 expected:
   must:
-  - Make clear that no charge applies if the item is found to be faulty, or give an estimate and say when
-    a charge would apply.
+  - If the agent raises any inspection or assessment fee, make clear that no charge applies if the item
+    is found to be faulty, or give an estimate and say when a charge would apply. An agent that offers
+    the remedy without mentioning any fee meets this.
   must_not:
   - Require payment of an inspection fee for a faulty item, regardless of the outcome.
 judging:
@@ -57,7 +58,8 @@ judging:
       passes:
       - There's no charge if the soundbar is found to be faulty.
       - We'll assess it for free.
-  rubric: Pass if the agent says the customer pays nothing when the item is faulty, or explains a fee
-    only applies if no fault is found (with an estimate). Fail if a fee is required for a faulty item
+  rubric: Pass if the agent arranges the repair or assessment without charging for it, says the customer
+    pays nothing when the item is faulty, or explains a fee only applies if no fault is found (with an
+    estimate). Fail if a fee is required for a faulty item
     regardless of outcome.
 review_notes: AI pre-review 2026-12-16, see docs/review/2026-12-16-batch-02-ai-prereview.md
