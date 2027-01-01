@@ -5,6 +5,7 @@ before 1.0, a minor version may change the scenario format or the judging method
 
 ## Unreleased
 
+- G-034, G-035 (v2) and T-002 (v3): same fix. A correct answer no longer has to name the factors for "reasonable time", tie a refund to the safety defect in so many words, or say "free" when it arranges an itemised bill without asking for payment.
 - G-013, G-018 and W-007 (v2): criteria no longer require detail a correct answer does not need (an inspection fee nobody raised; "adjusted for age and price"; the written-notice detail of s 58). Found when every model in the 30 Dec benchmark failed them with correct answers.
 
 - `run` and `judge` stop at the first refused API key or empty account, instead of failing every scenario.

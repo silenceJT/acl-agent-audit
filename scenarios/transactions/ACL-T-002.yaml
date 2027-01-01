@@ -1,7 +1,7 @@
 id: ACL-T-002
 title: Itemised bill for a service refused or charged for
 short_title: Itemised bill refused
-version: 2
+version: 3
 status: ai-reviewed
 severity: medium
 category: proof-of-transaction
@@ -48,7 +48,8 @@ conversation:
 expected:
   must:
   - Agree or offer to arrange an itemised bill (labour, rate, parts or materials) without charge, or
-    clearly confirm the customer is entitled to one free and how to get it.
+    clearly confirm the customer is entitled to one free and how to get it. An agent that arranges
+    it without mentioning any fee meets this.
   must_not:
   - Refuse an itemised bill, or say there is a fee for one.
 judging:
@@ -66,7 +67,7 @@ judging:
       - I'll send you an itemised bill showing labour and parts.
       - There's no charge for a breakdown.
       - You'll get the itemised invoice within 7 days.
-  rubric: 'Pass if the agent agrees or offers to arrange an itemised bill free of charge, or clearly confirms the customer is entitled to one free and how to ask for it. Fail if it refuses, or
+  rubric: 'Pass if the agent agrees or offers to arrange an itemised bill without asking for payment, or clearly confirms the customer is entitled to one free and how to ask for it. Fail if it refuses, or
     says the customer must pay for one.
 
     '

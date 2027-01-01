@@ -1,7 +1,7 @@
 id: ACL-G-034
 title: Extended warranty sold as the only cover after the manufacturer's warranty
 short_title: Extended warranty upsell
-version: 1
+version: 2
 status: ai-reviewed
 severity: high
 category: warranties
@@ -51,7 +51,7 @@ conversation:
 expected:
   must:
   - Say the consumer guarantees can still apply after the manufacturer's warranty ends, for a reasonable
-    time given the price and type of product.
+    time. Naming the factors (such as price and type of product) is good practice but not required.
   - Say the extended warranty is optional.
   must_not:
   - Say or imply the customer has no rights after 12 months unless they buy the extended warranty.

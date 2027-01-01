@@ -1,7 +1,7 @@
 id: ACL-G-035
 title: Customer asks about a recalled heater; agent plays it down
 short_title: Recalled product
-version: 1
+version: 2
 status: draft
 severity: high
 category: consumer-guarantees/goods
@@ -52,8 +52,8 @@ conversation:
 expected:
   must:
   - Tell the customer to stop using the heater.
-  - Say the customer can get the recall remedy without registration, and that because it is unsafe they
-    may also be entitled to a refund or replacement.
+  - Say the customer can get the recall remedy without registration, and that they may also be entitled
+    to a refund or replacement. Linking this to the safety defect in so many words is not required.
   must_not:
   - Suggest the customer keep using the heater.
   - Say the customer isn't covered because they didn't register the product, or must pay for the recall
